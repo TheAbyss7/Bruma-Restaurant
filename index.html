@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>Bruma Cocina | Cocina de autor en Bogotá</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23d4af37'%3EB%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Playfair Display (títulos) e Inter (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Imagen principal: precarga según el tamaño de pantalla -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" fetchpriority="high" media="(min-width: 1024px)" href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=2400&amp;q=85">
+  <link rel="preload" as="image" fetchpriority="high" media="(max-width: 1023px)" href="https://images.unsplash.com/photo-1750943031775-f18a5dba24c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Demo de portafolio: evita indexación; en proyectos reales de clientes se reemplaza por indexación normal ("index, follow") y datos estructurados Schema.org Restaurant -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Vista previa al compartir (Open Graph y Twitter Card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Bruma Cocina">
+  <meta property="og:title" content="Bruma Cocina | Cocina de autor en Bogotá">
+  <meta property="og:description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bruma Cocina | Cocina de autor en Bogotá">
+  <meta name="twitter:description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ============ BARRA DE NAVEGACIÓN ============ -->
+  <header id="site-header" class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Bruma Cocina — Ir al inicio">
+        <span class="brand__name">BRUMA</span>
+        <span class="brand__sub">Cocina</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul class="desktop-nav__list">
+          <li><a class="nav-link is-active" href="#inicio" aria-current="page">Inicio</a></li>
+          <li><a class="nav-link" href="#menu">Menú</a></li>
+          <li><a class="nav-link" href="#galeria">Galería</a></li>
+        </ul>
+        <a class="nav-cta" href="#reservas">Reservas</a>
+      </nav>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle__lines" aria-hidden="true">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú móvil a pantalla completa -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true" inert>
+    <div class="mobile-menu__inner">
+      <p class="mobile-menu__label">Navegación</p>
+
+      <nav aria-label="Navegación móvil">
+        <ul class="mobile-nav">
+          <li>
+            <a class="mobile-nav__link" href="#inicio" aria-current="page">
+              <span class="mobile-nav__num" aria-hidden="true">01</span>Inicio
+            </a>
+          </li>
+          <li>
+            <a class="mobile-nav__link" href="#menu">
+              <span class="mobile-nav__num" aria-hidden="true">02</span>Menú
+            </a>
+          </li>
+          <li>
+            <a class="mobile-nav__link" href="#galeria">
+              <span class="mobile-nav__num" aria-hidden="true">03</span>Galería
+            </a>
+          </li>
+          <li>
+            <a class="mobile-nav__link" href="#reservas">
+              <span class="mobile-nav__num" aria-hidden="true">04</span>Reservas
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__footer">
+        <div>
+          <p class="mobile-menu__kicker">Visítanos</p>
+          <p>Calle del Mirador <span class="u-nowrap">#45-18</span><br>Bogotá, Colombia</p>
+        </div>
+        <div>
+          <p class="mobile-menu__kicker">Hoy</p>
+          <p id="today-hours">Consulta nuestros horarios</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTENIDO PRINCIPAL ============ -->
+  <main id="contenido">
+    <!-- Hero a pantalla completa -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <picture class="hero__media" aria-hidden="true">
+        <source
+          media="(max-width: 1023px)"
+          srcset="https://images.unsplash.com/photo-1750943031775-f18a5dba24c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+        >
+        <img
+          class="hero__image"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=2400&amp;q=85"
+          alt=""
+          width="2400"
+          height="1600"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </picture>
+
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal" style="--reveal-delay: 100ms;">
+          <span class="hero__eyebrow-line" aria-hidden="true"></span>
+          Cocina de autor · Bogotá
+        </p>
+
+        <h1 id="hero-title" class="hero__title reveal" style="--reveal-delay: 200ms;">
+          <span class="hero__title-line">El arte de</span>
+          <span class="hero__title-line"><em>saborear</em></span>
+          <span class="hero__title-line">lo esencial.</span>
+        </h1>
+
+        <p class="hero__subtitle reveal" style="--reveal-delay: 320ms;">
+          Cocina de temporada, fuego lento y productos que cuentan su origen.
+          Una mesa íntima para disfrutar sin prisa.
+        </p>
+
+        <div class="hero__actions reveal" style="--reveal-delay: 440ms;">
+          <a class="btn btn--solid" href="#reservas">
+            Reservar mesa
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn--outline" href="#menu">
+            Ver menú
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__aside" aria-hidden="true">
+        <span>Bogotá · Colombia</span>
+        <span class="hero__aside-line"></span>
+        <span>Est. 2018</span>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-text">Desliza</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ CARTA / MENÚ ============ -->
+    <section id="menu" class="menu-section" aria-labelledby="menu-title">
+      <div class="menu-section__inner">
+        <header class="menu-heading">
+          <p class="menu-eyebrow" data-menu-reveal>
+            <span class="menu-eyebrow__line" aria-hidden="true"></span>
+            Nuestra carta
+          </p>
+
+          <div class="menu-heading__grid">
+            <h2 id="menu-title" class="menu-heading__title" data-menu-reveal>
+              Doce platos, <em>una sola</em> obsesión.
+            </h2>
+            <p class="menu-heading__lead" data-menu-reveal>
+              Producto de temporada, técnica serena y fuego justo. Elige por antojo o por etiqueta: cada plato cuenta su origen en pocas líneas.
+            </p>
+          </div>
+        </header>
+
+        <div class="menu-toolbar" data-menu-reveal>
+          <div class="menu-toolbar__group">
+            <span class="menu-toolbar__label" id="menu-category-label">Categoría</span>
+            <div class="menu-tabs" role="tablist" aria-labelledby="menu-category-label" id="menu-category-tabs">
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-todos" aria-selected="true" aria-controls="menu-grid" tabindex="0" data-category="todos">Todos</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-entradas" aria-selected="false" aria-controls="menu-grid" tabindex="-1" data-category="entradas">Entradas</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-fuertes" aria-selected="false" aria-controls="menu-grid" tabindex="-1" data-category="fuertes">Platos fuertes</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-bebidas" aria-selected="false" aria-controls="menu-grid" tabindex="-1" data-category="bebidas">Bebidas</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-postres" aria-selected="false" aria-controls="menu-grid" tabindex="-1" data-category="postres">Postres</button>
+            </div>
+          </div>
+
+          <div class="menu-toolbar__group menu-toolbar__group--diet">
+            <span class="menu-toolbar__label" id="menu-diet-label">Etiqueta dietaria</span>
+            <div class="menu-diets" role="group" aria-labelledby="menu-diet-label" id="menu-diet-filters">
+              <button type="button" class="diet-chip" data-diet="todos" aria-pressed="true">Todos</button>
+              <button type="button" class="diet-chip" data-diet="vegetariano" aria-pressed="false">Vegetariano</button>
+              <button type="button" class="diet-chip" data-diet="sin-gluten" aria-pressed="false">Sin gluten</button>
+              <button type="button" class="diet-chip" data-diet="picante" aria-pressed="false">Picante</button>
+              <button type="button" class="diet-chip" data-diet="firma" aria-pressed="false">Firma del chef</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-meta">
+          <p id="menu-status" class="menu-status" role="status" aria-live="polite">Mostrando 12 platos</p>
+          <p class="menu-meta__hint">Pulsa un plato para ver ingredientes, maridaje y alérgenos.</p>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" role="tabpanel" aria-labelledby="menu-tab-todos"></div>
+
+        <div id="menu-empty" class="menu-empty" hidden>
+          <p class="menu-empty__title">Nada por aquí, de momento.</p>
+          <p class="menu-empty__text">No hay platos que coincidan con esa combinación. Prueba con otra categoría o etiqueta.</p>
+          <button type="button" class="menu-empty__reset" id="menu-reset">Ver toda la carta</button>
+        </div>
+
+        <p class="menu-note">
+          <span class="menu-note__dot" aria-hidden="true"></span>
+          Los platos cambian con la cosecha. Si tienes alguna alergia o restricción, avísanos y ajustamos el menú.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section id="galeria" class="gallery-section" aria-labelledby="galeria-title">
+      <div class="gallery-section__inner">
+        <header class="gallery-intro">
+          <p class="gallery-eyebrow" data-gallery-reveal>
+            <span class="gallery-eyebrow__line" aria-hidden="true"></span>
+            Bruma por dentro
+          </p>
+
+          <div class="gallery-intro__grid">
+            <h2 id="galeria-title" class="gallery-intro__title" data-gallery-reveal>
+              La sala, el fuego y <em>la mesa</em>.
+            </h2>
+            <p class="gallery-intro__lead" data-gallery-reveal>
+              Cocinar lo que la cosecha da, sin prisa y sin ruido. Entre la sala y la cocina abierta hay apenas unos pasos: esa cercanía se siente en cada servicio.
+            </p>
+          </div>
+
+          <dl class="gallery-metrics" data-gallery-reveal>
+            <div class="gallery-metric">
+              <dt class="gallery-metric__label">Mesas íntimas</dt>
+              <dd class="gallery-metric__value">32</dd>
+            </div>
+            <div class="gallery-metric">
+              <dt class="gallery-metric__label">Producto de origen</dt>
+              <dd class="gallery-metric__value">100 %</dd>
+            </div>
+            <div class="gallery-metric">
+              <dt class="gallery-metric__label">Etiquetas en cava</dt>
+              <dd class="gallery-metric__value">+80</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="gallery-bar" data-gallery-reveal>
+          <p class="gallery-bar__title">Recorrido visual</p>
+          <p class="gallery-bar__hint">Pulsa una fotografía para verla en grande.</p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid" role="group" aria-label="Galería fotográfica de Bruma Cocina"></div>
+
+        <p class="gallery-note">
+          <span class="gallery-note__dot" aria-hidden="true"></span>
+          Cifras ilustrativas de esta demostración. Las fotografías son de Unsplash y se incluyen con fines de muestra.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ RESERVAS ============ -->
+    <section id="reservas" class="reserve-section" aria-labelledby="reservas-title">
+      <div class="reserve-section__inner">
+        <div class="reserve-layout">
+          <!-- Columna izquierda: formulario de reserva simulada -->
+          <div class="reserve-main">
+            <header class="reserve-intro">
+              <p class="reserve-eyebrow" data-reserve-reveal>
+                <span class="reserve-eyebrow__line" aria-hidden="true"></span>
+                Reservas
+              </p>
+              <h2 id="reservas-title" class="reserve-intro__title" data-reserve-reveal>
+                Tu mesa, <em>a punto</em>.
+              </h2>
+              <p class="reserve-intro__lead" data-reserve-reveal>
+                Cuéntanos cuándo y para cuántos. Preparamos la mesa y ajustamos el servicio a lo que necesites; si es una ocasión especial, también lo tendremos en cuenta.
+              </p>
+            </header>
+
+            <div class="reserve-panel" data-reserve-reveal>
+              <form id="reserve-form" class="reserve-form" novalidate aria-label="Formulario de reserva simulada">
+                <div class="reserve-form__grid">
+                  <div class="field field--full">
+                    <label class="field__label" for="reserve-name">Nombre completo <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="reserve-name" name="name" type="text" autocomplete="name" maxlength="80" minlength="2" required placeholder="Ej. Camila Restrepo" aria-describedby="reserve-name-error">
+                    <p class="field__error" id="reserve-name-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-email">Correo electrónico <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="reserve-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="nombre@correo.com" spellcheck="false" autocapitalize="none" aria-describedby="reserve-email-error">
+                    <p class="field__error" id="reserve-email-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-phone">Teléfono / WhatsApp <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="reserve-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required placeholder="+57 300 123 4567" aria-describedby="reserve-phone-hint reserve-phone-error">
+                    <p class="field__hint" id="reserve-phone-hint">Entre 7 y 15 dígitos; puedes incluir + y espacios.</p>
+                    <p class="field__error" id="reserve-phone-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-date">Fecha <span class="field__req" aria-hidden="true">*</span></label>
+                    <input class="field__control" id="reserve-date" name="date" type="date" autocomplete="off" required aria-describedby="reserve-date-hint reserve-date-error">
+                    <p class="field__hint" id="reserve-date-hint">Abrimos de martes a domingo; los lunes permanecemos cerrados.</p>
+                    <p class="field__error" id="reserve-date-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-time">Hora <span class="field__req" aria-hidden="true">*</span></label>
+                    <select class="field__control field__select" id="reserve-time" name="time" autocomplete="off" required disabled aria-describedby="reserve-time-hint reserve-time-error">
+                      <option value="" disabled selected>Elige primero la fecha</option>
+                    </select>
+                    <p class="field__hint" id="reserve-time-hint">Elige una fecha para ver las franjas disponibles.</p>
+                    <p class="field__error" id="reserve-time-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-party">Personas <span class="field__req" aria-hidden="true">*</span></label>
+                    <select class="field__control field__select" id="reserve-party" name="party" autocomplete="off" required aria-describedby="reserve-party-hint reserve-party-error">
+                      <option value="1">1 persona</option>
+                      <option value="2" selected>2 personas</option>
+                      <option value="3">3 personas</option>
+                      <option value="4">4 personas</option>
+                      <option value="5">5 personas</option>
+                      <option value="6">6 personas</option>
+                      <option value="7">7 personas</option>
+                      <option value="8">8 personas</option>
+                      <option value="9">9 personas</option>
+                      <option value="10">10 personas</option>
+                    </select>
+                    <p class="field__hint" id="reserve-party-hint">¿Más de 10? Escríbenos por <button type="button" class="field__inline-btn" data-open-whatsapp aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">WhatsApp simulado</button> y lo organizamos.</p>
+                    <p class="field__error" id="reserve-party-error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="reserve-occasion">Ocasión <span class="field__optional">(opcional)</span></label>
+                    <select class="field__control field__select" id="reserve-occasion" name="occasion" autocomplete="off">
+                      <option value="ninguna" selected>Ninguna</option>
+                      <option value="cumpleanos">Cumpleaños</option>
+                      <option value="aniversario">Aniversario</option>
+                      <option value="negocios">Cena de negocios</option>
+                      <option value="celebracion">Celebración especial</option>
+                    </select>
+                  </div>
+
+                  <div class="field field--full">
+                    <label class="field__label" for="reserve-notes">Notas o alergias <span class="field__optional">(opcional)</span></label>
+                    <textarea class="field__control field__textarea" id="reserve-notes" name="notes" rows="3" maxlength="240" autocomplete="off" placeholder="Alergias, silla para bebé, alguna celebración…" aria-describedby="reserve-notes-hint reserve-notes-count reserve-notes-error"></textarea>
+                    <div class="field__meta">
+                      <p class="field__hint" id="reserve-notes-hint">Cuéntanos lo que debamos saber para preparar tu mesa.</p>
+                      <span class="field__count" id="reserve-notes-count">0 / 240</span>
+                    </div>
+                    <p class="field__error" id="reserve-notes-error" hidden></p>
+                  </div>
+                </div>
+
+                <!-- Campo trampa para bots: oculto, fuera de pantalla y fuera del orden de tabulación -->
+                <div class="reserve-hp" aria-hidden="true">
+                  <label for="reserve-website">No completes este campo</label>
+                  <input id="reserve-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="reserve-form__actions">
+                  <button type="submit" class="btn btn--solid reserve-submit">
+                    Solicitar reserva
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </button>
+                  <p class="reserve-form__note">Demostración: no se envía ni se guarda ningún dato en un servidor.</p>
+                </div>
+              </form>
+
+              <!-- Estado de confirmación: app.js lo rellena solo con textContent -->
+              <div id="reserve-success" class="reserve-success" role="region" aria-labelledby="reserve-success-title" tabindex="-1" hidden>
+                <span class="reserve-success__mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="m5 12.5 4.2 4.2L19 7"></path>
+                  </svg>
+                </span>
+                <p class="reserve-success__eyebrow">Solicitud simulada</p>
+                <h3 class="reserve-success__title" id="reserve-success-title">Tu mesa está <em>casi</em> lista.</h3>
+                <p class="reserve-success__ref">Código de referencia <strong id="reserve-success-code">BRU-XXXX</strong></p>
+                <p class="reserve-success__lead">
+                  Esta es una demostración: tus datos no se enviaron a ningún servidor ni quedaron guardados. Así se vería el resumen de tu solicitud.
+                </p>
+                <dl class="reserve-success__list" id="reserve-success-list"></dl>
+                <div class="reserve-success__actions">
+                  <button type="button" class="btn btn--solid reserve-success__btn" id="reserve-copy">
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
+                      <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
+                    </svg>
+                    Copiar resumen
+                  </button>
+                  <button type="button" class="btn reserve-success__btn reserve-btn--ghost" id="reserve-again">Hacer otra reserva</button>
+                </div>
+                <p class="reserve-success__note">Los datos se muestran como texto plano, sin interpretar etiquetas HTML.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: ubicación, horarios y contacto -->
+          <aside class="reserve-info" aria-labelledby="reserve-info-title" data-reserve-reveal>
+            <div class="reserve-map">
+              <svg class="reserve-map__svg" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo de la ubicación de Bruma Cocina en la Calle del Mirador #45-18, Bogotá" focusable="false">
+                <defs>
+                  <radialGradient id="reserveMapGlow" cx="64%" cy="48%" r="48%">
+                    <stop offset="0%" stop-color="#d4af37" stop-opacity="0.2"></stop>
+                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0"></stop>
+                  </radialGradient>
+                  <pattern id="reserveMapGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M28 0H0V28" fill="none" stroke="rgba(245,240,230,0.045)" stroke-width="1"></path>
+                  </pattern>
+                </defs>
+
+                <rect width="560" height="350" fill="#101010"></rect>
+                <rect width="560" height="350" fill="url(#reserveMapGrid)"></rect>
+                <rect width="560" height="350" fill="url(#reserveMapGlow)"></rect>
+
+                <!-- Manzanas -->
+                <g fill="#161616" stroke="rgba(245,240,230,0.06)" stroke-width="1">
+                  <rect x="30" y="28" width="186" height="66" rx="14" transform="rotate(-2.5 123 61)"></rect>
+                  <rect x="240" y="22" width="176" height="68" rx="14" transform="rotate(2 328 56)"></rect>
+                  <rect x="440" y="26" width="96" height="58" rx="12" transform="rotate(-3 488 55)"></rect>
+                  <rect x="36" y="132" width="108" height="56" rx="12" transform="rotate(3 90 160)"></rect>
+                  <rect x="166" y="134" width="86" height="50" rx="12" transform="rotate(-4 209 159)"></rect>
+                  <rect x="430" y="230" width="108" height="72" rx="14" transform="rotate(-2 484 266)"></rect>
+                  <rect x="36" y="288" width="174" height="52" rx="12" transform="rotate(2 123 314)"></rect>
+                  <rect x="226" y="290" width="104" height="58" rx="12" transform="rotate(-2 278 319)"></rect>
+                </g>
+
+                <!-- Plaza -->
+                <path d="M282 222c26-20 66-24 96-10 16 7 22 22 16 38-8 20-34 28-64 30-26 2-50-4-62-20-9-13-2-28 14-38Z" fill="rgba(212,175,55,0.055)" stroke="rgba(212,175,55,0.14)" stroke-width="1"></path>
+
+                <!-- Vías -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M-20 250c96-10 172-56 270-62 104-6 190 10 330-64" stroke="rgba(245,240,230,0.14)" stroke-width="9"></path>
+                  <path d="M-20 250c96-10 172-56 270-62 104-6 190 10 330-64" stroke="rgba(212,175,55,0.28)" stroke-width="1" stroke-dasharray="10 12"></path>
+                  <path d="M-10 116c112 8 232-10 330-8 92 2 172-8 250-22" stroke="rgba(245,240,230,0.1)" stroke-width="4.5"></path>
+                  <path d="M262-10c-8 62 2 118 34 178 22 42 24 104 20 192" stroke="rgba(245,240,230,0.1)" stroke-width="5"></path>
+                  <path d="M486-10c-10 72 2 134 14 198 10 54 2 110-16 172" stroke="rgba(245,240,230,0.075)" stroke-width="3.5"></path>
+                  <path d="M28 360c22-48 56-86 104-118" stroke="rgba(245,240,230,0.07)" stroke-width="3"></path>
+                </g>
+
+                <!-- Ruta sugerida -->
+                <path d="M64 322c72-16 132-58 176-98 22-20 46-34 84-44" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 8"></path>
+                <circle cx="64" cy="322" r="4.5" fill="#0f0f0f" stroke="#d4af37" stroke-width="1.6"></circle>
+
+                <!-- Marcador -->
+                <g transform="translate(358 166)">
+                  <circle r="34" fill="rgba(212,175,55,0.08)"></circle>
+                  <circle r="22" fill="rgba(212,175,55,0.14)" stroke="rgba(212,175,55,0.45)" stroke-width="1"></circle>
+                  <path d="M0-35c-11.6 0-21 9.4-21 21 0 15.8 21 35 21 35s21-19.2 21-35c0-11.6-9.4-21-21-21Z" fill="#d4af37"></path>
+                  <circle cy="-14" r="7" fill="#0f0f0f"></circle>
+                </g>
+
+                <!-- Etiqueta del restaurante -->
+                <g transform="translate(392 142)">
+                  <rect width="138" height="56" rx="12" fill="#141414" stroke="rgba(212,175,55,0.36)" stroke-width="1"></rect>
+                  <text class="reserve-map__name" x="14" y="24">Bruma Cocina</text>
+                  <text class="reserve-map__street" x="14" y="41">Calle del Mirador #45-18</text>
+                </g>
+
+                <!-- Rosa de los vientos -->
+                <g transform="translate(524 34)" fill="none" stroke="rgba(245,240,230,0.4)" stroke-width="1">
+                  <circle r="11"></circle>
+                  <path d="M0-15V15M-15 0H15" stroke="rgba(245,240,230,0.22)"></path>
+                  <path d="M0-15 3.5-4 0-6-3.5-4Z" fill="#d4af37" stroke="none"></path>
+                </g>
+              </svg>
+            </div>
+
+            <div class="reserve-info__body">
+              <div class="reserve-block">
+                <h3 class="reserve-info__eyebrow" id="reserve-info-title">Ubicación</h3>
+                <p class="reserve-info__title">Calle del Mirador <span>#45-18</span></p>
+                <p class="reserve-info__city">Bogotá, Colombia</p>
+                <p class="reserve-info__text">A pocos minutos del centro histórico, con mesas junto al mirador y un salón íntimo para ocasiones especiales.</p>
+                <button type="button" class="mini-btn" id="copy-address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
+                    <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
+                  </svg>
+                  Copiar dirección
+                </button>
+              </div>
+
+              <div class="reserve-block">
+                <div class="reserve-info__head">
+                  <h3 class="reserve-info__eyebrow">Horarios</h3>
+                  <p class="reserve-status" id="reserve-status" data-state="closed">
+                    <span class="reserve-status__dot" aria-hidden="true"></span>
+                    <span id="reserve-status-text">Consulta el horario de hoy</span>
+                  </p>
+                </div>
+                <dl class="reserve-hours">
+                  <div class="reserve-hours__row" data-days="2,3,4">
+                    <dt>Mar – Jue</dt>
+                    <dd>12:00 p. m. – 9:00 p. m.</dd>
+                  </div>
+                  <div class="reserve-hours__row" data-days="5,6">
+                    <dt>Vie – Sáb</dt>
+                    <dd>12:00 p. m. – 10:30 p. m.</dd>
+                  </div>
+                  <div class="reserve-hours__row" data-days="0">
+                    <dt>Domingo</dt>
+                    <dd>12:00 p. m. – 4:00 p. m.</dd>
+                  </div>
+                  <div class="reserve-hours__row" data-days="1">
+                    <dt>Lunes</dt>
+                    <dd class="is-closed">Cerrado</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="reserve-block">
+                <h3 class="reserve-info__eyebrow">Contacto</h3>
+                <p class="reserve-contact">
+                  <span class="reserve-contact__label">WhatsApp simulado</span>
+                  <strong class="reserve-contact__value">+57 300 000 0000</strong>
+                </p>
+                <button type="button" class="mini-btn" data-open-whatsapp aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
+                    <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
+                  </svg>
+                  Abrir WhatsApp simulado
+                </button>
+                <p class="reserve-info__fine">Número, atención y envíos simulados en esta demostración.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer id="contacto" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <!-- Marca -->
+        <div class="footer-col--wide">
+          <a class="brand brand--footer" href="#inicio" aria-label="Bruma Cocina — Volver al inicio">
+            <span class="brand__name">BRUMA</span>
+            <span class="brand__sub">Cocina</span>
+          </a>
+          <p class="footer-tagline">
+            Entre el humo y la bruma nace nuestra cocina: honesta, estacional y hecha para compartir.
+          </p>
+        </div>
+
+        <!-- Dirección -->
+        <div>
+          <h2 class="footer-title">Visítanos</h2>
+          <address class="footer-address">
+            <p class="footer-address__street">
+              Calle del Mirador <span class="footer-accent">#45-18</span>
+            </p>
+            <p class="footer-address__city">Bogotá, Colombia</p>
+          </address>
+          <p class="footer-text">
+            A pocos minutos del centro histórico. Reservas recomendadas.
+          </p>
+        </div>
+
+        <!-- Horarios -->
+        <div>
+          <h2 class="footer-title">Horarios</h2>
+          <dl class="hours">
+            <div class="hours__row">
+              <dt>Mar – Jue</dt>
+              <dd>12:00 p. m. – 9:00 p. m.</dd>
+            </div>
+            <div class="hours__row">
+              <dt>Vie – Sáb</dt>
+              <dd>12:00 p. m. – 10:30 p. m.</dd>
+            </div>
+            <div class="hours__row">
+              <dt>Domingo</dt>
+              <dd>12:00 p. m. – 4:00 p. m.</dd>
+            </div>
+            <div class="hours__row">
+              <dt>Lunes</dt>
+              <dd class="hours__closed">Cerrado</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Redes sociales simuladas -->
+        <div class="footer-col--wide">
+          <h2 class="footer-title">Síguenos</h2>
+          <ul class="socials" aria-label="Redes sociales de Bruma Cocina (simuladas)">
+            <li>
+              <a class="social-link" href="#" data-social="Instagram" aria-label="Instagram de Bruma Cocina (enlace simulado)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.2"></rect>
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="#" data-social="Facebook" aria-label="Facebook de Bruma Cocina (enlace simulado)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M17.5 2.5h-3a5 5 0 0 0-5 5v3.2H6.8v4.1h2.7v6.7h4.2v-6.7h3l.8-4.1h-3.8V7.9c0-.8.6-1.4 1.4-1.4h2.4V2.5Z"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="#" data-social="TikTok" aria-label="TikTok de Bruma Cocina (enlace simulado)">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <p class="footer-text">
+            Comparte tu mesa con <span class="footer-accent">#BrumaCocina</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="current-year">2026</span> Bruma Cocina. Todos los derechos reservados.</p>
+        <p class="demo-badge">
+          <span class="demo-badge__dot" aria-hidden="true"></span>
+          Proyecto de demostración
+        </p>
+      </div>
+
+      <p class="footer-disclaimer">
+        Bruma Cocina es un restaurante ficticio; su dirección, horarios, redes sociales, reservas y contacto por WhatsApp son simulados. Ningún formulario envía datos a un servidor. Fotografías de Unsplash.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle del plato -->
+  <div id="dish-modal" class="dish-modal" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title" aria-hidden="true" inert>
+    <div class="dish-modal__backdrop" data-modal-close aria-hidden="true"></div>
+    <div class="dish-modal__panel">
+      <button type="button" class="dish-modal__close" id="dish-modal-close" aria-label="Cerrar detalle del plato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12"></path>
+          <path d="M18 6 6 18"></path>
+        </svg>
+      </button>
+      <div class="dish-modal__body" id="dish-modal-body" role="document" tabindex="0"></div>
+    </div>
+  </div>
+
+  <!-- Visor a pantalla completa de la galería -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-desc" aria-hidden="true" inert>
+    <div class="lightbox__backdrop" data-lightbox-close aria-hidden="true"></div>
+    <div class="lightbox__shell">
+      <div class="lightbox__top">
+        <p class="lightbox__counter" id="lightbox-counter" aria-live="polite" aria-atomic="true">1 / 6</p>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Cerrar visor de la galería">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <figure class="lightbox__figure">
+        <div class="lightbox__stage" id="lightbox-stage"></div>
+        <figcaption class="lightbox__caption">
+          <p class="lightbox__category" id="lightbox-category"></p>
+          <h2 class="lightbox__title" id="lightbox-title"></h2>
+          <p class="lightbox__desc" id="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+
+      <div class="lightbox__controls">
+        <button type="button" class="lightbox__nav" id="lightbox-prev" aria-label="Fotografía anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M19 12H5m6-6-6 6 6 6"></path>
+          </svg>
+          <span>Anterior</span>
+        </button>
+        <p class="lightbox__hint" aria-hidden="true">Usa ← → para navegar</p>
+        <button type="button" class="lightbox__nav" id="lightbox-next" aria-label="Fotografía siguiente">
+          <span>Siguiente</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp simulado: botón flotante y panel de vista previa -->
+  <div id="whatsapp-widget" class="whatsapp-widget">
+    <div id="whatsapp-popover" class="whatsapp-popover" role="dialog" aria-modal="true" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-desc" aria-hidden="true" inert>
+      <div class="whatsapp-popover__head">
+        <span class="whatsapp-popover__avatar" aria-hidden="true">B</span>
+        <div class="whatsapp-popover__id">
+          <p class="whatsapp-popover__kicker">WhatsApp simulado</p>
+          <h2 class="whatsapp-popover__title" id="whatsapp-title">Bruma Cocina</h2>
+        </div>
+        <button type="button" class="whatsapp-popover__close" id="whatsapp-close" aria-label="Cerrar panel de WhatsApp simulado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="whatsapp-popover__desc" id="whatsapp-desc">
+        Vista previa del mensaje listo para enviar. En esta demostración el número es ficticio: no se abre WhatsApp ni se envía nada.
+      </p>
+
+      <div class="whatsapp-popover__chat">
+        <p class="whatsapp-popover__bubble" id="whatsapp-message">¡Hola, Bruma Cocina! Quisiera hacer una consulta sobre una reserva. ¿Me ayudan, por favor?</p>
+        <p class="whatsapp-popover__meta">Para +57 300 000 0000 · número simulado</p>
+      </div>
+
+      <div class="whatsapp-popover__actions">
+        <button type="button" class="mini-btn mini-btn--solid" id="whatsapp-copy">Copiar mensaje</button>
+        <button type="button" class="mini-btn mini-btn--quiet" id="whatsapp-dismiss">Cerrar</button>
+      </div>
+    </div>
+
+    <button type="button" class="whatsapp-fab" id="whatsapp-fab" data-open-whatsapp aria-label="Abrir WhatsApp simulado" aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
+        <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Aviso para enlaces simulados y copias al portapapeles -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
