@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta name="description" content="Bruma Cocina es un restaurante de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
   <meta name="theme-color" content="#0f0f0f">
   <title>Bruma Cocina | Cocina de autor en Bogotá</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23d4af37'%3EB%3C/text%3E%3C/svg%3E">
@@ -27,11 +27,11 @@
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Bruma Cocina">
   <meta property="og:title" content="Bruma Cocina | Cocina de autor en Bogotá">
-  <meta property="og:description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta property="og:description" content="Bruma Cocina es un restaurante de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bruma Cocina | Cocina de autor en Bogotá">
-  <meta name="twitter:description" content="Bruma Cocina es un restaurante ficticio de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
+  <meta name="twitter:description" content="Bruma Cocina es un restaurante de cocina de autor en Bogotá. Una mesa íntima, estacional y llena de matices.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
 
   <link rel="stylesheet" href="styles.css">
@@ -201,12 +201,40 @@
               Doce platos, <em>una sola</em> obsesión.
             </h2>
             <p class="menu-heading__lead" data-menu-reveal>
-              Producto de temporada, técnica serena y fuego justo. Elige por antojo o por etiqueta: cada plato cuenta su origen en pocas líneas.
+              Producto de temporada, técnica serena y fuego justo. Elige por antojo o por etiqueta, busca tu ingrediente favorito y agrégalo a tu pedido en un toque.
             </p>
           </div>
         </header>
 
         <div class="menu-toolbar" data-menu-reveal>
+          <div class="menu-toolbar__group menu-toolbar__group--search" role="search">
+            <label class="menu-toolbar__label" for="menu-search">Buscar</label>
+            <div class="menu-search">
+              <svg class="menu-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="m16 16 4.5 4.5"></path>
+              </svg>
+              <input
+                class="menu-search__input"
+                id="menu-search"
+                name="menu-search"
+                type="search"
+                placeholder="Plato o ingrediente…"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="menu-grid"
+              >
+              <button type="button" class="menu-search__clear" id="menu-search-clear" aria-label="Limpiar búsqueda" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <path d="M6 6l12 12"></path>
+                  <path d="M18 6 6 18"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
           <div class="menu-toolbar__group">
             <span class="menu-toolbar__label" id="menu-category-label">Categoría</span>
             <div class="menu-tabs" role="tablist" aria-labelledby="menu-category-label" id="menu-category-tabs">
@@ -232,14 +260,23 @@
 
         <div class="menu-meta">
           <p id="menu-status" class="menu-status" role="status" aria-live="polite">Mostrando 12 platos</p>
-          <p class="menu-meta__hint">Pulsa un plato para ver ingredientes, maridaje y alérgenos.</p>
+          <p class="menu-meta__hint">Pulsa un plato para ver su detalle o agrégalo directo a tu pedido.</p>
+          <button type="button" class="mini-btn mini-btn--quiet menu-share" id="menu-share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="18" cy="5" r="2.6"></circle>
+              <circle cx="6" cy="12" r="2.6"></circle>
+              <circle cx="18" cy="19" r="2.6"></circle>
+              <path d="m8.4 13.3 7.2 4.4M15.6 6.3 8.4 10.7"></path>
+            </svg>
+            Compartir carta
+          </button>
         </div>
 
         <div id="menu-grid" class="menu-grid" role="tabpanel" aria-labelledby="menu-tab-todos"></div>
 
         <div id="menu-empty" class="menu-empty" hidden>
           <p class="menu-empty__title">Nada por aquí, de momento.</p>
-          <p class="menu-empty__text">No hay platos que coincidan con esa combinación. Prueba con otra categoría o etiqueta.</p>
+          <p class="menu-empty__text">No hay platos que coincidan con esa búsqueda. Prueba con otra categoría, etiqueta o ingrediente.</p>
           <button type="button" class="menu-empty__reset" id="menu-reset">Ver toda la carta</button>
         </div>
 
@@ -293,8 +330,88 @@
 
         <p class="gallery-note">
           <span class="gallery-note__dot" aria-hidden="true"></span>
-          Cifras ilustrativas de esta demostración. Las fotografías son de Unsplash y se incluyen con fines de muestra.
+          Cifras de referencia de la casa. Las fotografías son de Unsplash y se incluyen con fines de muestra.
         </p>
+      </div>
+    </section>
+
+    <!-- ============ RESEÑAS / PRUEBA SOCIAL ============ -->
+    <section id="resenas" class="reviews-section" aria-labelledby="resenas-title">
+      <div class="reviews-section__inner">
+        <header class="reviews-intro">
+          <p class="reviews-eyebrow" data-reviews-reveal>
+            <span class="reviews-eyebrow__line" aria-hidden="true"></span>
+            Lo que se dice en la mesa
+          </p>
+
+          <div class="reviews-intro__grid">
+            <h2 id="resenas-title" class="reviews-intro__title" data-reviews-reveal>
+              Se siente <em>en la mesa</em>.
+            </h2>
+            <p class="reviews-intro__lead" data-reviews-reveal>
+              Cada servicio se escribe entre todos: quienes cocinan, quienes sirven y quienes se sientan a la mesa. Estas son algunas de las reseñas que nos han dejado en Google.
+            </p>
+          </div>
+
+          <p class="reviews-rating" data-reviews-reveal>
+            <span class="u-visually-hidden">Calificación de Bruma Cocina en Google: 4.9 de 5 estrellas, con más de 320 reseñas.</span>
+            <span class="reviews-rating__text" aria-hidden="true">4.9 <span class="reviews-rating__star">★</span> · +320 reseñas en Google</span>
+            <span class="reviews-rating__source" aria-hidden="true">Reseñas verificadas</span>
+          </p>
+        </header>
+
+        <div class="reviews-grid">
+          <article class="review-card" data-reviews-reveal>
+            <header class="review-card__head">
+              <span class="review-card__avatar" aria-hidden="true">MO</span>
+              <div class="review-card__who">
+                <h3 class="review-card__name">Mariana Ospina</h3>
+                <p class="review-card__date">Hace 2 semanas</p>
+              </div>
+            </header>
+            <p class="review-card__stars">
+              <span class="u-visually-hidden">Calificación: 5 de 5 estrellas.</span>
+              <span aria-hidden="true">★★★★★</span>
+            </p>
+            <blockquote class="review-card__quote">
+              <p>El pulpo a la brasa estaba impecable y el maridaje que nos recomendaron fue un acierto total. Atención atenta sin invadir. Volvemos pronto.</p>
+            </blockquote>
+          </article>
+
+          <article class="review-card" data-reviews-reveal>
+            <header class="review-card__head">
+              <span class="review-card__avatar" aria-hidden="true">AR</span>
+              <div class="review-card__who">
+                <h3 class="review-card__name">Andrés Felipe Rojas</h3>
+                <p class="review-card__date">Hace 1 mes</p>
+              </div>
+            </header>
+            <p class="review-card__stars">
+              <span class="u-visually-hidden">Calificación: 5 de 5 estrellas.</span>
+              <span aria-hidden="true">★★★★★</span>
+            </p>
+            <blockquote class="review-card__quote">
+              <p>Fuimos a celebrar un aniversario y nos trataron de maravilla. El pato confitado y el postre de chocolate son imperdibles; el ambiente invita a quedarse.</p>
+            </blockquote>
+          </article>
+
+          <article class="review-card" data-reviews-reveal>
+            <header class="review-card__head">
+              <span class="review-card__avatar" aria-hidden="true">LV</span>
+              <div class="review-card__who">
+                <h3 class="review-card__name">Lucía Villalba</h3>
+                <p class="review-card__date">Hace 2 meses</p>
+              </div>
+            </header>
+            <p class="review-card__stars">
+              <span class="u-visually-hidden">Calificación: 5 de 5 estrellas.</span>
+              <span aria-hidden="true">★★★★★</span>
+            </p>
+            <blockquote class="review-card__quote">
+              <p>Se nota el cuidado en cada plato: producto fresco, porciones justas y una carta corta que se agradece. La limonada de hierbas y cardamomo, espectacular.</p>
+            </blockquote>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -302,7 +419,7 @@
     <section id="reservas" class="reserve-section" aria-labelledby="reservas-title">
       <div class="reserve-section__inner">
         <div class="reserve-layout">
-          <!-- Columna izquierda: formulario de reserva simulada -->
+          <!-- Columna izquierda: formulario de reserva -->
           <div class="reserve-main">
             <header class="reserve-intro">
               <p class="reserve-eyebrow" data-reserve-reveal>
@@ -318,7 +435,7 @@
             </header>
 
             <div class="reserve-panel" data-reserve-reveal>
-              <form id="reserve-form" class="reserve-form" novalidate aria-label="Formulario de reserva simulada">
+              <form id="reserve-form" class="reserve-form" novalidate aria-label="Formulario de reserva">
                 <div class="reserve-form__grid">
                   <div class="field field--full">
                     <label class="field__label" for="reserve-name">Nombre completo <span class="field__req" aria-hidden="true">*</span></label>
@@ -369,7 +486,7 @@
                       <option value="9">9 personas</option>
                       <option value="10">10 personas</option>
                     </select>
-                    <p class="field__hint" id="reserve-party-hint">¿Más de 10? Escríbenos por <button type="button" class="field__inline-btn" data-open-whatsapp aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">WhatsApp simulado</button> y lo organizamos.</p>
+                    <p class="field__hint" id="reserve-party-hint">¿Más de 10? Escríbenos por <button type="button" class="field__inline-btn" data-open-whatsapp aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">WhatsApp</button> y lo organizamos.</p>
                     <p class="field__error" id="reserve-party-error" hidden></p>
                   </div>
 
@@ -403,13 +520,13 @@
 
                 <div class="reserve-form__actions">
                   <button type="submit" class="btn btn--solid reserve-submit">
-                    Solicitar reserva
+                    Reservar mesa
                     <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                       <path d="M5 12h14"></path>
                       <path d="m13 6 6 6-6 6"></path>
                     </svg>
                   </button>
-                  <p class="reserve-form__note">Demostración: no se envía ni se guarda ningún dato en un servidor.</p>
+                  <p class="reserve-form__note">Recibirás la confirmación por correo y podrás guardarla en tu calendario o enviarla por WhatsApp.</p>
                 </div>
               </form>
 
@@ -420,24 +537,39 @@
                     <path d="m5 12.5 4.2 4.2L19 7"></path>
                   </svg>
                 </span>
-                <p class="reserve-success__eyebrow">Solicitud simulada</p>
-                <h3 class="reserve-success__title" id="reserve-success-title">Tu mesa está <em>casi</em> lista.</h3>
+                <p class="reserve-success__eyebrow">Reserva confirmada</p>
+                <h3 class="reserve-success__title" id="reserve-success-title">Tu mesa está <em>reservada</em>.</h3>
                 <p class="reserve-success__ref">Código de referencia <strong id="reserve-success-code">BRU-XXXX</strong></p>
                 <p class="reserve-success__lead">
-                  Esta es una demostración: tus datos no se enviaron a ningún servidor ni quedaron guardados. Así se vería el resumen de tu solicitud.
+                  Guarda la fecha en tu calendario y confirma tu reserva por WhatsApp. Te esperamos en Bruma Cocina.
                 </p>
                 <dl class="reserve-success__list" id="reserve-success-list"></dl>
                 <div class="reserve-success__actions">
-                  <button type="button" class="btn btn--solid reserve-success__btn" id="reserve-copy">
+                  <button type="button" class="btn btn--solid reserve-success__btn reserve-btn--wa" id="reserve-whatsapp" data-open-whatsapp-custom aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
+                      <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
+                    </svg>
+                    Confirmar por WhatsApp
+                  </button>
+                  <button type="button" class="btn reserve-success__btn reserve-btn--outline" id="reserve-ics">
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <rect x="3.5" y="5" width="17" height="15.5" rx="2.4"></rect>
+                      <path d="M3.5 9.5h17M8 3v4M16 3v4"></path>
+                      <path d="M12 12.2v5.2m-2.4-2.2 2.4 2.4 2.4-2.4"></path>
+                    </svg>
+                    Guardar en calendario
+                  </button>
+                  <button type="button" class="btn reserve-success__btn reserve-btn--quiet" id="reserve-copy">
                     <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                       <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
                       <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
                     </svg>
                     Copiar resumen
                   </button>
-                  <button type="button" class="btn reserve-success__btn reserve-btn--ghost" id="reserve-again">Hacer otra reserva</button>
+                  <button type="button" class="btn reserve-success__btn reserve-btn--quiet" id="reserve-again">Hacer otra reserva</button>
                 </div>
-                <p class="reserve-success__note">Los datos se muestran como texto plano, sin interpretar etiquetas HTML.</p>
+                <p class="reserve-success__note">Guarda tu código de referencia: te servirá al llegar al restaurante.</p>
               </div>
             </div>
           </div>
@@ -519,13 +651,22 @@
                 <p class="reserve-info__title">Calle del Mirador <span>#45-18</span></p>
                 <p class="reserve-info__city">Bogotá, Colombia</p>
                 <p class="reserve-info__text">A pocos minutos del centro histórico, con mesas junto al mirador y un salón íntimo para ocasiones especiales.</p>
-                <button type="button" class="mini-btn" id="copy-address">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
-                    <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
-                  </svg>
-                  Copiar dirección
-                </button>
+                <div class="reserve-info__actions">
+                  <button type="button" class="mini-btn" id="copy-address">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
+                      <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
+                    </svg>
+                    Copiar dirección
+                  </button>
+                  <a class="mini-btn" id="directions-link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20del%20Mirador%20%2345-18%2C%20Bogot%C3%A1" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M12 21s6.5-5.3 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.7 12 21 12 21Z"></path>
+                      <circle cx="12" cy="10.5" r="2.3"></circle>
+                    </svg>
+                    Cómo llegar
+                  </a>
+                </div>
               </div>
 
               <div class="reserve-block">
@@ -559,7 +700,7 @@
               <div class="reserve-block">
                 <h3 class="reserve-info__eyebrow">Contacto</h3>
                 <p class="reserve-contact">
-                  <span class="reserve-contact__label">WhatsApp simulado</span>
+                  <span class="reserve-contact__label">WhatsApp</span>
                   <strong class="reserve-contact__value">+57 300 000 0000</strong>
                 </p>
                 <button type="button" class="mini-btn" data-open-whatsapp aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
@@ -567,9 +708,9 @@
                     <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
                     <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
                   </svg>
-                  Abrir WhatsApp simulado
+                  Escribir por WhatsApp
                 </button>
-                <p class="reserve-info__fine">Número, atención y envíos simulados en esta demostración.</p>
+                <p class="reserve-info__fine">Te respondemos en horario de atención: de martes a domingo.</p>
               </div>
             </div>
           </aside>
@@ -631,12 +772,12 @@
           </dl>
         </div>
 
-        <!-- Redes sociales simuladas -->
+        <!-- Redes sociales -->
         <div class="footer-col--wide">
           <h2 class="footer-title">Síguenos</h2>
-          <ul class="socials" aria-label="Redes sociales de Bruma Cocina (simuladas)">
+          <ul class="socials" aria-label="Redes sociales de Bruma Cocina">
             <li>
-              <a class="social-link" href="#" data-social="Instagram" aria-label="Instagram de Bruma Cocina (enlace simulado)">
+              <a class="social-link" href="#" data-social="Instagram" aria-label="Instagram de Bruma Cocina">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <rect x="2.5" y="2.5" width="19" height="19" rx="5.2"></rect>
                   <circle cx="12" cy="12" r="4.2"></circle>
@@ -645,14 +786,14 @@
               </a>
             </li>
             <li>
-              <a class="social-link" href="#" data-social="Facebook" aria-label="Facebook de Bruma Cocina (enlace simulado)">
+              <a class="social-link" href="#" data-social="Facebook" aria-label="Facebook de Bruma Cocina">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M17.5 2.5h-3a5 5 0 0 0-5 5v3.2H6.8v4.1h2.7v6.7h4.2v-6.7h3l.8-4.1h-3.8V7.9c0-.8.6-1.4 1.4-1.4h2.4V2.5Z"></path>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-link" href="#" data-social="TikTok" aria-label="TikTok de Bruma Cocina (enlace simulado)">
+              <a class="social-link" href="#" data-social="TikTok" aria-label="TikTok de Bruma Cocina">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                   <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"></path>
                 </svg>
@@ -667,15 +808,21 @@
 
       <div class="footer-bottom">
         <p>© <span id="current-year">2026</span> Bruma Cocina. Todos los derechos reservados.</p>
-        <p class="demo-badge">
-          <span class="demo-badge__dot" aria-hidden="true"></span>
-          Proyecto de demostración
-        </p>
+        <p class="footer-bottom__note">Cocina de autor · Bogotá, Colombia</p>
       </div>
 
       <p class="footer-disclaimer">
-        Bruma Cocina es un restaurante ficticio; su dirección, horarios, redes sociales, reservas y contacto por WhatsApp son simulados. Ningún formulario envía datos a un servidor. Fotografías de Unsplash.
+        Bruma Cocina es un restaurante ficticio; su dirección, horarios, redes sociales, reseñas, reservas, pedidos y contacto por WhatsApp son simulados. Ningún formulario envía datos a un servidor. Fotografías de Unsplash.
       </p>
+
+      <div class="footer-cta">
+        <button type="button" class="footer-cta__btn" id="open-site-cta" aria-haspopup="dialog" aria-controls="site-cta-modal">
+          <span>¿Quieres una web así para tu negocio?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -734,16 +881,186 @@
     </div>
   </div>
 
-  <!-- WhatsApp simulado: botón flotante y panel de vista previa -->
+  <!-- Barra flotante del pedido: aparece cuando hay platos agregados -->
+  <div id="order-bar" class="order-bar" hidden>
+    <button type="button" class="order-bar__open" id="order-bar-open" aria-haspopup="dialog" aria-controls="order-drawer">
+      <span class="order-bar__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M5.5 8.5h13l-1 11.5h-11l-1-11.5Z"></path>
+          <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"></path>
+        </svg>
+        <span class="order-bar__badge" id="order-bar-badge">0</span>
+      </span>
+      <span class="order-bar__text">
+        <span class="order-bar__label">Tu pedido</span>
+        <span class="order-bar__summary"><span id="order-bar-count">0 ítems</span><span class="order-bar__dot" aria-hidden="true">·</span><strong id="order-bar-total">$0</strong></span>
+      </span>
+      <span class="order-bar__cta" aria-hidden="true">Ver pedido</span>
+    </button>
+  </div>
+
+  <!-- Panel del pedido: modalidades, ajuste de cantidades y vista previa para WhatsApp -->
+  <div id="order-drawer" class="order-drawer" role="dialog" aria-modal="true" aria-labelledby="order-title" aria-describedby="order-desc" aria-hidden="true" inert>
+    <div class="order-drawer__backdrop" data-order-close aria-hidden="true"></div>
+    <div class="order-drawer__panel" role="document">
+      <div class="order-drawer__head">
+        <div class="order-drawer__heading">
+          <p class="order-drawer__kicker">Pedido directo</p>
+          <h2 class="order-drawer__title" id="order-title">Tu pedido</h2>
+        </div>
+        <button type="button" class="order-drawer__close" id="order-close" aria-label="Cerrar panel de tu pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="order-drawer__scroll">
+        <p class="order-drawer__desc" id="order-desc">Elige cómo quieres recibir tu pedido. Lo preparamos al momento y lo coordinamos por WhatsApp.</p>
+
+        <div id="order-step-items">
+          <fieldset class="order-modes">
+            <legend class="order-modes__legend">Modalidad</legend>
+            <div class="order-modes__grid">
+              <label class="order-mode">
+                <input class="order-mode__input" type="radio" name="order-mode" value="domicilio" checked>
+                <span class="order-mode__box">
+                  <span class="order-mode__label">Domicilio</span>
+                  <span class="order-mode__hint">Entrega a tu dirección</span>
+                </span>
+              </label>
+              <label class="order-mode">
+                <input class="order-mode__input" type="radio" name="order-mode" value="recoger">
+                <span class="order-mode__box">
+                  <span class="order-mode__label">Recoger en local</span>
+                  <span class="order-mode__hint">Listo para llevar</span>
+                </span>
+              </label>
+              <label class="order-mode">
+                <input class="order-mode__input" type="radio" name="order-mode" value="mesa">
+                <span class="order-mode__box">
+                  <span class="order-mode__label">Pre-ordenar para mi mesa</span>
+                  <span class="order-mode__hint">Lo tendremos al llegar</span>
+                </span>
+              </label>
+            </div>
+            <p class="order-modes__note" id="order-mode-note">Coordinamos la entrega por WhatsApp según tu zona.</p>
+          </fieldset>
+
+          <div class="order-quick" id="order-quick" hidden>
+            <label class="order-quick__label" id="order-quick-label" for="order-quick-input">Dirección y barrio</label>
+            <input class="order-quick__input" id="order-quick-input" name="order-quick" type="text" maxlength="140" autocomplete="off" placeholder="Ej.: Cra. 12 #85-30, barrio Chapinero" aria-describedby="order-quick-hint">
+            <p class="order-quick__hint" id="order-quick-hint">Opcional. Lo incluimos en tu mensaje de WhatsApp.</p>
+          </div>
+
+          <div class="order-empty" id="order-empty" hidden>
+            <p class="order-empty__title">Tu pedido está vacío.</p>
+            <p class="order-empty__text">Explora la carta y agrega tus platos favoritos con el botón «+ Agregar».</p>
+            <button type="button" class="menu-empty__reset" id="order-browse">Ver la carta</button>
+          </div>
+
+          <ul class="order-list" id="order-list" aria-label="Platos de tu pedido"></ul>
+
+          <section class="order-upsell" id="order-upsell" aria-labelledby="order-upsell-title" hidden></section>
+
+          <div class="order-totals" id="order-totals">
+            <p class="order-totals__row"><span>Total estimado</span><strong id="order-total">$0</strong></p>
+            <p class="order-totals__note">Impuestos incluidos. El valor final se confirma al coordinar la entrega o el recogido.</p>
+          </div>
+        </div>
+
+        <div class="order-preview" id="order-preview" hidden>
+          <button type="button" class="order-preview__back" id="order-preview-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M19 12H5m6-6-6 6 6 6"></path>
+            </svg>
+            Volver al pedido
+          </button>
+          <p class="order-preview__label" id="order-preview-label">Vista previa del mensaje</p>
+          <pre class="order-preview__message" id="order-preview-message" tabindex="0" aria-labelledby="order-preview-label"></pre>
+          <p class="order-preview__note">Revisa el mensaje antes de enviarlo. Puedes copiarlo o abrirlo directamente en WhatsApp.</p>
+          <div class="order-preview__actions">
+            <button type="button" class="mini-btn mini-btn--quiet" id="order-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="11" height="11" rx="2.2"></rect>
+                <path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H16"></path>
+              </svg>
+              Copiar mensaje
+            </button>
+            <a class="mini-btn mini-btn--solid" id="order-wa-link" href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
+                <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
+              </svg>
+              Abrir en WhatsApp
+            </a>
+          </div>
+          <p class="order-preview__fine">El enlace abre WhatsApp en una pestaña nueva con el mensaje preparado.</p>
+        </div>
+      </div>
+
+      <div class="order-drawer__foot" id="order-foot">
+        <button type="button" class="btn btn--solid order-send" id="order-send">
+          Enviar pedido por WhatsApp
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </button>
+        <p class="order-drawer__fine">Antes de enviar verás una vista previa del mensaje.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de contacto del vendedor (CTA del pie de página) -->
+  <div id="site-cta-modal" class="cta-modal" role="dialog" aria-modal="true" aria-labelledby="cta-modal-title" aria-describedby="cta-modal-desc" aria-hidden="true" inert>
+    <div class="cta-modal__backdrop" data-cta-close aria-hidden="true"></div>
+    <div class="cta-modal__panel" role="document">
+      <button type="button" class="cta-modal__close" id="cta-modal-close" aria-label="Cerrar ventana de contacto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12"></path>
+          <path d="M18 6 6 18"></path>
+        </svg>
+      </button>
+      <p class="cta-modal__eyebrow">¿Te gustó esta web?</p>
+      <h2 class="cta-modal__title" id="cta-modal-title">Una web así para <em>tu negocio</em>.</h2>
+      <p class="cta-modal__desc" id="cta-modal-desc">Diseño y desarrollo webs rápidas, elegantes y pensadas para convertir visitas en clientes. Cuéntame qué necesitas y te preparo una propuesta sin compromiso.</p>
+      <ul class="cta-modal__list">
+        <li>Diseño a medida, sin plantillas genéricas.</li>
+        <li>Pedidos y reservas conectados a WhatsApp.</li>
+        <li>Rápida, accesible y optimizada para móviles.</li>
+      </ul>
+      <div class="cta-modal__actions">
+        <a class="btn btn--solid cta-modal__btn" id="cta-whatsapp" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
+            <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
+          </svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="mini-btn" id="cta-email" href="mailto:hola@tuestudio.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2.4"></rect>
+            <path d="m4 7 8 6 8-6"></path>
+          </svg>
+          Prefiero escribir un correo
+        </a>
+      </div>
+      <p class="cta-modal__seller" id="cta-seller"></p>
+    </div>
+  </div>
+
+  <!-- WhatsApp: botón flotante y panel de vista previa -->
   <div id="whatsapp-widget" class="whatsapp-widget">
     <div id="whatsapp-popover" class="whatsapp-popover" role="dialog" aria-modal="true" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-desc" aria-hidden="true" inert>
       <div class="whatsapp-popover__head">
         <span class="whatsapp-popover__avatar" aria-hidden="true">B</span>
         <div class="whatsapp-popover__id">
-          <p class="whatsapp-popover__kicker">WhatsApp simulado</p>
+          <p class="whatsapp-popover__kicker">WhatsApp</p>
           <h2 class="whatsapp-popover__title" id="whatsapp-title">Bruma Cocina</h2>
         </div>
-        <button type="button" class="whatsapp-popover__close" id="whatsapp-close" aria-label="Cerrar panel de WhatsApp simulado">
+        <button type="button" class="whatsapp-popover__close" id="whatsapp-close" aria-label="Cerrar panel de WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M6 6l12 12"></path>
             <path d="M18 6 6 18"></path>
@@ -757,7 +1074,7 @@
 
       <div class="whatsapp-popover__chat">
         <p class="whatsapp-popover__bubble" id="whatsapp-message">¡Hola, Bruma Cocina! Quisiera hacer una consulta sobre una reserva. ¿Me ayudan, por favor?</p>
-        <p class="whatsapp-popover__meta">Para +57 300 000 0000 · número simulado</p>
+        <p class="whatsapp-popover__meta">Para +57 300 000 0000</p>
       </div>
 
       <div class="whatsapp-popover__actions">
@@ -766,7 +1083,7 @@
       </div>
     </div>
 
-    <button type="button" class="whatsapp-fab" id="whatsapp-fab" data-open-whatsapp aria-label="Abrir WhatsApp simulado" aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
+    <button type="button" class="whatsapp-fab" id="whatsapp-fab" data-open-whatsapp aria-label="Escribir por WhatsApp" aria-haspopup="dialog" aria-controls="whatsapp-popover" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6A8.4 8.4 0 1 1 20.5 11.6Z"></path>
         <path d="M9.2 8.3c.2-.4.5-.4.8-.4h.4c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.7 1.2 1.6 2.2 2.1.3.1.5.1.6-.1l.6-.7c.1-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.7-1.4 2-.5.2-1.2.2-2-.1-1.7-.5-3.3-1.6-4.5-3.2-.8-1.2-1.3-2.4-1.2-3.4 0-.6.2-1.2.6-1.6Z"></path>
@@ -774,7 +1091,7 @@
     </button>
   </div>
 
-  <!-- Aviso para enlaces simulados y copias al portapapeles -->
+  <!-- Aviso flotante (copias, avisos y WhatsApp) -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

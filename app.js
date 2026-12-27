@@ -1,6 +1,7 @@
 /* ==========================================================================
    Bruma Cocina — Interacciones
-   JavaScript vanilla: navegación fija, menú móvil, enlaces simulados y año.
+   JavaScript vanilla: navegación, carta con fotos, buscador, pedido a
+   WhatsApp, reservas con calendario, reseñas, WhatsApp y CTA del pie.
    ========================================================================== */
 
 (() => {
@@ -16,6 +17,29 @@
   // Permite cerrar el panel de WhatsApp desde otros módulos (modales o menú móvil).
   let dismissWhatsApp = () => {};
 
+  // Permite abrir el panel de WhatsApp con un mensaje propio (confirmación de reserva).
+  let openWhatsAppPopover = () => {};
+
+  // Permite al módulo del pedido refrescar el contador del botón dentro del modal.
+  let syncModalAddButton = () => {};
+
+  // Permite al módulo del pedido refrescar los contadores de «Agregar» en la carta.
+  let syncMenuAddButtons = () => {};
+
+  /* ------------------------------------------------------------------------
+     Datos del vendedor para el CTA «¿Quieres una web así para tu negocio?»
+     Personaliza aquí tu nombre, correo y WhatsApp reales.
+     ------------------------------------------------------------------------ */
+  const SELLER_CONTACT = {
+    name: 'Tu nombre o estudio',
+    role: 'Diseño y desarrollo web',
+    email: 'hola@tuestudio.com',
+    whatsappNumber: '573001234567',
+    whatsappDisplay: '+57 300 123 4567',
+    availability: 'Respondo en menos de 24 horas hábiles.',
+    message: 'Hola, vi la web de Bruma Cocina y me gustaría una web así para mi negocio.'
+  };
+
   /* ------------------------------------------------------------------------
      Aviso flotante compartido (redes, copiar dirección/resumen y WhatsApp)
      ------------------------------------------------------------------------ */
@@ -30,6 +54,14 @@
       toast.classList.remove('is-visible');
       toastTimer = null;
     }, 3400);
+  };
+
+  // Oculta el aviso de inmediato (al abrir paneles que no deben heredar avisos previos).
+  const hideToast = () => {
+    if (!toast) return;
+    window.clearTimeout(toastTimer);
+    toastTimer = null;
+    toast.classList.remove('is-visible');
   };
 
   // Copia al portapapeles con respaldo para contextos sin permiso o sin API.
@@ -103,6 +135,8 @@
     {
       id: 'tartar-trucha',
       category: 'entradas',
+      photo: '1625944525533-473f1a3d54e7',
+      alt: 'Tartar de trucha curada con aceite de cilantro, gajos de cítricos y hojas de albahaca en un plato hondo blanco.',
       name: 'Tartar de trucha de páramo',
       summary: 'Curada en cítricos, aguacate tatemado y aceite de cilantro.',
       price: 46000,
@@ -116,6 +150,8 @@
     {
       id: 'berenjenas-carbon',
       category: 'entradas',
+      photo: '1604908176997-125f25cc6f3d',
+      alt: 'Berenjenas glaseadas al carbón con tomates cherry, albahaca fresca y sésamo en un tazón oscuro.',
       name: 'Berenjenas al carbón',
       summary: 'Ahumadas, con miso de café, miel de caña y sésamo.',
       price: 38000,
@@ -129,6 +165,8 @@
     {
       id: 'camarones-aji',
       category: 'entradas',
+      photo: '1565680018434-b513d5e5fd47',
+      alt: 'Camarones salteados al wok con hierbas y ají amarillo en una sartén.',
       name: 'Camarones al ají amarillo',
       summary: 'Salteados al wok con leche de coco, ají amarillo y lima.',
       price: 48000,
@@ -142,6 +180,8 @@
     {
       id: 'pato-aji',
       category: 'fuertes',
+      photo: '1432139555190-58524dae6a55',
+      alt: 'Pato confitado con piel dorada y crujiente, acompañado de papas salteadas y verduras verdes.',
       name: 'Pato confitado en su jugo',
       summary: 'Seis horas de cocción lenta, puré de arracacha y ají rocoto.',
       price: 78000,
@@ -155,6 +195,8 @@
     {
       id: 'risotto-quinua',
       category: 'fuertes',
+      photo: '1476124369491-e7addf5db371',
+      alt: 'Risotto cremoso de quinua con hongos y hierbas frescas servido en un plato hondo blanco.',
       name: 'Risotto de quinua y hongos',
       summary: 'Quinua cremosa, hongos de bosque, parmesano y trufa.',
       price: 62000,
@@ -168,6 +210,8 @@
     {
       id: 'pulpo-brasa',
       category: 'fuertes',
+      photo: '1606850780554-b55ea4dd0b70',
+      alt: 'Pulpo a la brasa con pimentón y limón sobre una tabla de madera, junto a otros mariscos.',
       name: 'Pulpo a la brasa',
       summary: 'Papa criolla aplastada, ajo negro y pimentón ahumado.',
       price: 84000,
@@ -181,6 +225,8 @@
     {
       id: 'coctel-maracuya',
       category: 'bebidas',
+      photo: '1536935338788-846bb9981813',
+      alt: 'Cóctel oscuro de maracuyá y mezcal con hielo, rodajas de cítricos deshidratados y moras sobre una mesa de madera.',
       name: 'Cóctel de maracuyá y ají',
       summary: 'Maracuyá fresco, ají macerado, mezcal y sal ahumada con chile.',
       price: 34000,
@@ -194,6 +240,8 @@
     {
       id: 'limonada-hierbas',
       category: 'bebidas',
+      photo: '1513558161293-cdaf765ed2fd',
+      alt: 'Limonada con hierbabuena, hielo y rodajas de lima en un vaso alto, sobre fondo oscuro.',
       name: 'Limonada de hierbas y cardamomo',
       summary: 'Limón mandarino, hierbabuena, cardamomo y un toque de panela.',
       price: 22000,
@@ -207,6 +255,8 @@
     {
       id: 'vino-altura',
       category: 'bebidas',
+      photo: '1553361371-9b22f78e8b1d',
+      alt: 'Copa de vino tinto de altura con reflejos rubí sobre una mesa oscura.',
       name: 'Copa de tinto de altura',
       summary: 'Blend de uvas andinas, cereza madura y especias dulces.',
       price: 28000,
@@ -220,6 +270,8 @@
     {
       id: 'bruma-chocolate',
       category: 'postres',
+      photo: '1541783245831-57d6fb0926d3',
+      alt: 'Postre de chocolate fundido con corazón líquido y brillo de cacao sobre un fondo oscuro.',
       name: 'Bruma de chocolate y ají',
       summary: 'Chocolate 70 %, corazón de ají dulce, sal de Manaure y avellana.',
       price: 36000,
@@ -233,6 +285,8 @@
     {
       id: 'flan-panela',
       category: 'postres',
+      photo: '1551024506-0bccd828d307',
+      alt: 'Postre cremoso de vainilla bañado con caramelo de panela y un barquillo crujiente.',
       name: 'Flan de panela y vainilla',
       summary: 'Panela quemada, vainilla de Chocó y crema batida.',
       price: 28000,
@@ -246,6 +300,8 @@
     {
       id: 'sorbete-lulo',
       category: 'postres',
+      photo: '1534706936160-d5ee67737249',
+      alt: 'Sorbete verde de lulo y hierbabuena servido en una copa blanca con cuchara.',
       name: 'Sorbete de lulo y hierbabuena',
       summary: 'Lulo ácido, hierbabuena fresca y crocante de panela.',
       price: 24000,
@@ -330,8 +386,41 @@
   const galleryImageUrl = (photo, width, quality = 80) =>
     `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${width}&q=${quality}`;
 
+  // URL de la fotografía de un plato (misma CDN de Unsplash).
+  const dishImageUrl = (dish, width, quality = 76) =>
+    `https://images.unsplash.com/photo-${dish.photo}?auto=format&fit=crop&w=${width}&q=${quality}`;
+
   // Formato de precio en pesos colombianos: 46000 -> "$46.000"
   const formatPrice = (price) => `$${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+
+  // Texto en minúsculas y sin tildes para buscar sin preocuparse por acentos.
+  const normalizeText = (value) =>
+    String(value)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  // Bloque estético cuando una fotografía externa (galería o plato) no carga.
+  const createImageFallback = (item) => {
+    const fallback = document.createElement('div');
+    fallback.className = 'gallery-fallback';
+
+    const mark = document.createElement('span');
+    mark.className = 'gallery-fallback__mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = 'B';
+
+    const heading = document.createElement('p');
+    heading.className = 'gallery-fallback__title';
+    heading.textContent = item.title;
+
+    const note = document.createElement('p');
+    note.className = 'gallery-fallback__note';
+    note.textContent = 'Imagen no disponible por el momento.';
+
+    fallback.append(mark, heading, note);
+    return fallback;
+  };
 
   /* ------------------------------------------------------------------------
      Horarios de la casa y utilidades de fecha/hora (hora local)
@@ -460,6 +549,24 @@
     const vertical = document.createElementNS(svgNS, 'path');
     vertical.setAttribute('d', 'M12 5v14');
     svg.append(horizontal, vertical);
+    return svg;
+  };
+
+  // Icono «−» para restar unidades en el pedido
+  const createMinusIcon = () => {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+
+    const horizontal = document.createElementNS(svgNS, 'path');
+    horizontal.setAttribute('d', 'M5 12h14');
+    svg.appendChild(horizontal);
     return svg;
   };
 
@@ -619,7 +726,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     Enlaces a redes sociales simulados
+     Enlaces a redes sociales
      ------------------------------------------------------------------------ */
   const initSocialLinks = () => {
     const links = document.querySelectorAll('[data-social]');
@@ -628,7 +735,7 @@
     links.forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        showToast(`${link.dataset.social} es un enlace simulado en esta demostración.`);
+        showToast(`${link.dataset.social} estará disponible muy pronto.`);
       });
     });
   };
@@ -741,9 +848,10 @@
   const initScrollReveal = () => {
     const menu = document.getElementById('menu');
     const gallery = document.getElementById('galeria');
+    const reviews = document.getElementById('resenas');
     const reserve = document.getElementById('reservas');
     if (
-      (!menu && !gallery && !reserve) ||
+      (!menu && !gallery && !reviews && !reserve) ||
       reducedMotionQuery.matches ||
       !('IntersectionObserver' in window)
     ) {
@@ -773,6 +881,12 @@
       });
     }
 
+    if (reviews) {
+      reviews.querySelectorAll('[data-reviews-reveal]').forEach((element, index) => {
+        prepareReveal(element, index);
+      });
+    }
+
     if (reserve) {
       reserve.querySelectorAll('[data-reserve-reveal]').forEach((element, index) => {
         prepareReveal(element, index);
@@ -781,31 +895,75 @@
   };
 
   /* ------------------------------------------------------------------------
-     Carta: filtros por categoría y etiqueta dietaria
+     Carta: búsqueda instantánea, filtros por categoría y etiqueta dietaria
      ------------------------------------------------------------------------ */
   const initMenu = () => {
     const grid = document.getElementById('menu-grid');
     const tabs = Array.from(document.querySelectorAll('#menu-category-tabs [role="tab"]'));
     const dietButtons = Array.from(document.querySelectorAll('#menu-diet-filters [data-diet]'));
+    const searchInput = document.getElementById('menu-search');
+    const searchClear = document.getElementById('menu-search-clear');
     const status = document.getElementById('menu-status');
     const empty = document.getElementById('menu-empty');
     const reset = document.getElementById('menu-reset');
 
     if (!grid || !tabs.length) return;
 
-    const state = { category: 'todos', diet: 'todos' };
+    const state = { category: 'todos', diet: 'todos', query: '' };
     let filterTimer = null;
+
+    // Texto normalizado por plato: nombre, resumen, descripción, ingredientes y etiquetas.
+    const searchIndex = new Map(
+      MENU_DISHES.map((dish) => [
+        dish.id,
+        normalizeText(
+          [
+            dish.name,
+            dish.summary,
+            dish.longDescription,
+            dish.ingredients.join(' '),
+            dish.tags.map((tag) => MENU_TAGS[tag] || tag).join(' ')
+          ].join(' ')
+        )
+      ])
+    );
+
+    const matchesQuery = (dish) => {
+      const query = normalizeText(state.query).trim();
+      if (!query) return true;
+      const haystack = searchIndex.get(dish.id) || '';
+      return query.split(/\s+/).every((token) => haystack.includes(token));
+    };
 
     const matchesFilters = (dish) => {
       const categoryMatch = state.category === 'todos' || dish.category === state.category;
       const dietMatch = state.diet === 'todos' || dish.tags.includes(state.diet);
-      return categoryMatch && dietMatch;
+      return categoryMatch && dietMatch && matchesQuery(dish);
     };
 
     const createDishCard = (dish, position) => {
       const card = document.createElement('article');
       card.className = 'dish-card';
       card.setAttribute('aria-labelledby', `dish-${dish.id}-name`);
+
+      // Fotografía del plato con bloque de respaldo si la CDN no responde.
+      const media = document.createElement('div');
+      media.className = 'dish-card__media';
+
+      const img = document.createElement('img');
+      img.className = 'dish-card__img';
+      img.src = dishImageUrl(dish, 720);
+      img.alt = dish.alt;
+      img.width = 720;
+      img.height = 450;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        media.classList.add('is-failed');
+        img.remove();
+        media.prepend(createImageFallback({ title: dish.name }));
+      });
+      media.appendChild(img);
 
       const index = document.createElement('span');
       index.className = 'dish-card__index';
@@ -842,7 +1000,24 @@
       moreText.textContent = 'Ver detalle';
       more.append(moreText, createArrowIcon());
 
-      footer.append(price, more);
+      // Botón propio por encima del trigger de la tarjeta (z-index mayor).
+      const addButton = document.createElement('button');
+      addButton.type = 'button';
+      addButton.className = 'dish-add';
+      addButton.dataset.addDish = dish.id;
+      addButton.setAttribute('aria-label', `Agregar ${dish.name} al pedido`);
+      const addText = document.createElement('span');
+      addText.textContent = 'Agregar';
+      const addCount = document.createElement('span');
+      addCount.className = 'dish-add__count';
+      addCount.hidden = true;
+      addButton.append(createPlusIcon(), addText, addCount);
+
+      const actions = document.createElement('div');
+      actions.className = 'dish-card__actions';
+      actions.append(more, addButton);
+
+      footer.append(price, actions);
 
       // Botón que cubre toda la tarjeta: accesible con teclado y lector de pantalla.
       const trigger = document.createElement('button');
@@ -852,7 +1027,7 @@
       trigger.setAttribute('aria-label', `Ver detalle de ${dish.name}`);
       trigger.setAttribute('aria-haspopup', 'dialog');
 
-      card.append(index, category, name, desc, tags, footer, trigger);
+      card.append(media, index, category, name, desc, tags, footer, trigger);
       return card;
     };
 
@@ -869,6 +1044,7 @@
       });
 
       grid.replaceChildren(fragment);
+      syncMenuAddButtons(); // las tarjetas nuevas heredan la cantidad ya pedida
 
       const isEmpty = visibleDishes.length === 0;
       grid.hidden = isEmpty;
@@ -921,6 +1097,10 @@
       });
     };
 
+    const syncSearchUI = () => {
+      if (searchClear) searchClear.hidden = state.query.length === 0;
+    };
+
     const selectCategory = (category) => {
       state.category = category;
       syncCategoryUI();
@@ -933,13 +1113,47 @@
       applyFilters();
     };
 
+    const clearSearch = ({ focusInput = false, afterRender = null } = {}) => {
+      if (searchInput) searchInput.value = '';
+      state.query = '';
+      syncSearchUI();
+      applyFilters({ afterRender });
+      if (focusInput && searchInput) searchInput.focus({ preventScroll: true });
+    };
+
     const resetFilters = (afterRender = null) => {
+      window.clearTimeout(filterTimer);
       state.category = 'todos';
       state.diet = 'todos';
+      state.query = '';
+      if (searchInput) searchInput.value = '';
       syncCategoryUI();
       syncDietUI();
+      syncSearchUI();
       applyFilters({ afterRender });
     };
+
+    // Buscador: filtra en tiempo real por nombre, ingredientes y descripción.
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value;
+        syncSearchUI();
+        applyFilters();
+      });
+
+      searchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && (searchInput.value || state.query)) {
+          event.preventDefault();
+          clearSearch({ focusInput: true });
+        }
+      });
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', () => {
+        clearSearch({ focusInput: true });
+      });
+    }
 
     // Pestañas de categoría con navegación por flechas, Inicio y Fin.
     tabs.forEach((tab, index) => {
@@ -981,7 +1195,40 @@
 
     syncCategoryUI();
     syncDietUI();
+    syncSearchUI();
     renderDishes();
+  };
+
+  /* ------------------------------------------------------------------------
+     Compartir carta: Web Share API con respaldo de copia al portapapeles
+     ------------------------------------------------------------------------ */
+  const initShareMenu = () => {
+    const shareButton = document.getElementById('menu-share');
+    if (!shareButton) return;
+
+    shareButton.addEventListener('click', async () => {
+      const shareUrl = `${window.location.href.split('#')[0]}#menu`;
+      const copyFallback = () =>
+        copyWithToast(shareUrl, 'Enlace de la carta copiado al portapapeles.');
+
+      if (typeof navigator.share !== 'function') {
+        await copyFallback();
+        return;
+      }
+
+      try {
+        await navigator.share({
+          title: 'Bruma Cocina — Carta',
+          text: 'Cocina de fuego y producto local en Bogotá. Mira la carta de Bruma Cocina.',
+          url: shareUrl
+        });
+      } catch (error) {
+        // Si la persona cierra el diálogo nativo no se copia ni se avisa nada;
+        // si el sistema no puede compartir, se copia el enlace como alternativa.
+        if (error && error.name === 'AbortError') return;
+        await copyFallback();
+      }
+    });
   };
 
   /* ------------------------------------------------------------------------
@@ -1011,6 +1258,24 @@
     const renderDishDetail = (dish) => {
       const fragment = document.createDocumentFragment();
 
+      // Fotografía del plato en la cabecera del modal.
+      const media = document.createElement('div');
+      media.className = 'dish-modal__media';
+
+      const img = document.createElement('img');
+      img.className = 'dish-modal__img';
+      img.src = dishImageUrl(dish, 1000, 80);
+      img.alt = dish.alt;
+      img.width = 1000;
+      img.height = 625;
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        media.classList.add('is-failed');
+        img.remove();
+        media.prepend(createImageFallback({ title: dish.name }));
+      });
+      media.appendChild(img);
+
       const category = document.createElement('p');
       category.className = 'dish-modal__category';
       category.textContent = MENU_CATEGORIES[dish.category];
@@ -1035,6 +1300,31 @@
       tags.className = 'dish-modal__tags';
       dish.tags.forEach((tagKey) => tags.appendChild(createDishTag(tagKey)));
       meta.append(price, tags);
+
+      // Botón para agregar el plato al pedido sin cerrar el modal.
+      const actions = document.createElement('div');
+      actions.className = 'dish-modal__actions';
+
+      const addButton = document.createElement('button');
+      addButton.type = 'button';
+      addButton.className = 'btn btn--solid dish-modal__add';
+      addButton.dataset.addDish = dish.id;
+      addButton.setAttribute('aria-label', `Agregar ${dish.name} al pedido`);
+
+      const addIcon = document.createElement('span');
+      addIcon.className = 'dish-modal__add-icon';
+      addIcon.setAttribute('aria-hidden', 'true');
+      addIcon.appendChild(createPlusIcon());
+
+      const addText = document.createElement('span');
+      addText.textContent = 'Agregar al pedido';
+
+      const addCount = document.createElement('span');
+      addCount.className = 'dish-modal__add-count';
+      addCount.hidden = true;
+
+      addButton.append(addIcon, addText, addCount);
+      actions.appendChild(addButton);
 
       const longDescription = document.createElement('p');
       longDescription.className = 'dish-modal__long';
@@ -1091,10 +1381,11 @@
       footnote.textContent =
         'Precio en pesos colombianos, impuestos incluidos. Si tienes alguna alergia o restricción alimentaria, indícanoslo y ajustamos el plato.';
 
-      fragment.append(category, title, summary, meta, longDescription, details, footnote);
+      fragment.append(media, category, title, summary, meta, actions, longDescription, details, footnote);
 
       modalBody.replaceChildren(fragment);
       modalBody.scrollTop = 0;
+      syncModalAddButton();
     };
 
     const getFocusable = () =>
@@ -1222,28 +1513,6 @@
     let openFrame = null;
     let swapFrame = null;
 
-    // Bloque estético cuando una fotografía externa no carga.
-    const createFallback = (item) => {
-      const fallback = document.createElement('div');
-      fallback.className = 'gallery-fallback';
-
-      const mark = document.createElement('span');
-      mark.className = 'gallery-fallback__mark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = 'B';
-
-      const heading = document.createElement('p');
-      heading.className = 'gallery-fallback__title';
-      heading.textContent = item.title;
-
-      const note = document.createElement('p');
-      note.className = 'gallery-fallback__note';
-      note.textContent = 'Imagen no disponible por el momento.';
-
-      fallback.append(mark, heading, note);
-      return fallback;
-    };
-
     const createGalleryItem = (item, index) => {
       const figure = document.createElement('figure');
       figure.className = `gallery-item gallery-item--${item.size}`;
@@ -1266,7 +1535,7 @@
         figure.classList.add('is-failed');
         media.classList.add('is-failed');
         img.remove();
-        media.prepend(createFallback(item));
+        media.prepend(createImageFallback(item));
       });
 
       const veil = document.createElement('span');
@@ -1318,7 +1587,7 @@
       img.addEventListener('error', () => {
         stage.classList.add('is-failed');
         img.remove();
-        stage.prepend(createFallback(item));
+        stage.prepend(createImageFallback(item));
       });
 
       stage.classList.remove('is-failed');
@@ -1484,8 +1753,8 @@
   };
 
   /* ------------------------------------------------------------------------
-     Reservas: formulario simulado con validación en tiempo real y
-     confirmación renderizada solo con textContent (sin innerHTML)
+     Reservas: formulario con validación en tiempo real, confirmación
+     renderizada solo con textContent (sin innerHTML), calendario y WhatsApp
      ------------------------------------------------------------------------ */
   const initReserve = () => {
     const section = document.getElementById('reservas');
@@ -1495,6 +1764,8 @@
     const successCode = document.getElementById('reserve-success-code');
     const copyButton = document.getElementById('reserve-copy');
     const againButton = document.getElementById('reserve-again');
+    const icsButton = document.getElementById('reserve-ics');
+    const whatsappButton = document.getElementById('reserve-whatsapp');
 
     if (!section || !form || !success || !successList || !copyButton || !againButton) return;
 
@@ -1544,6 +1815,7 @@
 
     let lastDateValue = '';
     let lastSummary = '';
+    let lastReservation = null;
 
     /* --- Fecha y hora --- */
     const setDateFloor = () => {
@@ -1783,7 +2055,7 @@
       statusText.textContent = info.text;
     };
 
-    /* --- Confirmación simulada --- */
+    /* --- Confirmación, calendario (.ics) y WhatsApp --- */
     const generateReference = () => {
       let code = '';
       if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
@@ -1802,13 +2074,146 @@
     };
 
     const buildSummaryText = (reference, rows) => {
-      const lines = ['Reserva simulada — Bruma Cocina', `Referencia: ${reference}`];
+      const lines = ['Reserva confirmada — Bruma Cocina', `Referencia: ${reference}`];
       rows.forEach(([label, value]) => {
         lines.push(`${label}: ${value.replace(/\s*\n\s*/g, ' ')}`);
       });
       lines.push(`Dirección: ${RESTAURANT_ADDRESS}`);
-      lines.push('Aviso: demostración sin envío a ningún servidor.');
       return lines.join('\n');
+    };
+
+    // Mensaje de confirmación que se abre en el panel de WhatsApp.
+    const buildWhatsAppConfirmText = (reservation) => {
+      const lines = [
+        '¡Hola, Bruma Cocina! Quisiera confirmar mi reserva.',
+        '',
+        `Código: ${reservation.reference}`,
+        `Nombre: ${reservation.name}`,
+        `Fecha: ${reservation.dateLabel}`,
+        `Hora: ${reservation.timeLabel}`,
+        `Personas: ${reservation.people} ${reservation.people === 1 ? 'persona' : 'personas'}`,
+        `Ocasión: ${reservation.occasionLabel}`
+      ];
+      if (reservation.notes) lines.push(`Notas: ${reservation.notes}`);
+      return lines.join('\n');
+    };
+
+    /* --- Archivo de calendario (.ics) generado en el cliente --- */
+    const pad2 = (value) => String(value).padStart(2, '0');
+
+    const formatIcsDateTime = (date) =>
+      `${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}T${pad2(date.getHours())}${pad2(date.getMinutes())}00`;
+
+    const formatIcsStamp = (date) =>
+      `${date.getUTCFullYear()}${pad2(date.getUTCMonth() + 1)}${pad2(date.getUTCDate())}T${pad2(date.getUTCHours())}${pad2(date.getUTCMinutes())}${pad2(date.getUTCSeconds())}Z`;
+
+    const escapeIcsText = (value) =>
+      String(value)
+        .replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+
+    // Pliega líneas largas según RFC 5545 (máx. 75 octetos por línea en UTF-8).
+    const foldIcsLine = (line) => {
+      const encoder = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+      const byteLength = (char) => (encoder ? encoder.encode(char).length : 1);
+      const chunks = [];
+      let current = '';
+      let currentBytes = 0;
+      let limit = 75;
+
+      for (const char of line) {
+        const charBytes = byteLength(char);
+        if (current && currentBytes + charBytes > limit) {
+          chunks.push(current);
+          current = '';
+          currentBytes = 0;
+          limit = 74; // la línea de continuación empieza con un espacio
+        }
+        current += char;
+        currentBytes += charBytes;
+      }
+      chunks.push(current);
+      return chunks.join('\r\n ');
+    };
+
+    const buildIcs = (reservation) => {
+      const [hours, minutes] = reservation.timeValue.split(':').map(Number);
+      const start = new Date(
+        reservation.date.getFullYear(),
+        reservation.date.getMonth(),
+        reservation.date.getDate(),
+        hours,
+        minutes,
+        0,
+        0
+      );
+      // Una reserva de mesa ocupa dos horas en el calendario.
+      const end = new Date(start.getTime() + 120 * 60 * 1000);
+      const uid = `reserva-${reservation.reference.toLowerCase()}-${reservation.dateValue}@brumacocina.example`;
+
+      const descriptionParts = [
+        'Reserva confirmada en Bruma Cocina.',
+        `Código de referencia: ${reservation.reference}`,
+        `Personas: ${reservation.people} ${reservation.people === 1 ? 'persona' : 'personas'}`,
+        `Ocasión: ${reservation.occasionLabel}`
+      ];
+      if (reservation.notes) descriptionParts.push(`Notas: ${reservation.notes}`);
+      descriptionParts.push(`Dirección: ${RESTAURANT_ADDRESS}`);
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Bruma Cocina//Reservas//ES',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VTIMEZONE',
+        'TZID:America/Bogota',
+        'BEGIN:STANDARD',
+        'DTSTART:19700101T000000',
+        'TZOFFSETFROM:-0500',
+        'TZOFFSETTO:-0500',
+        'TZNAME:COT',
+        'END:STANDARD',
+        'END:VTIMEZONE',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${formatIcsStamp(new Date())}`,
+        `DTSTART;TZID=America/Bogota:${formatIcsDateTime(start)}`,
+        `DTEND;TZID=America/Bogota:${formatIcsDateTime(end)}`,
+        `SUMMARY:${escapeIcsText(`Reserva en Bruma Cocina · ${reservation.reference}`)}`,
+        `LOCATION:${escapeIcsText(RESTAURANT_ADDRESS)}`,
+        `DESCRIPTION:${escapeIcsText(descriptionParts.join('\n'))}`,
+        'STATUS:CONFIRMED',
+        'TRANSP:OPAQUE',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Reserva en Bruma Cocina',
+        'TRIGGER:-PT2H',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+
+      return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
+    };
+
+    const downloadReservationIcs = () => {
+      if (!lastReservation) return;
+
+      const blob = new Blob([buildIcs(lastReservation)], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `reserva-bruma-cocina-${lastReservation.reference}.ics`;
+      link.rel = 'noopener';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('Archivo de calendario descargado. Ábrelo para guardar tu reserva.');
     };
 
     const showSuccess = () => {
@@ -1817,15 +2222,20 @@
       const people = Number(fields.party.value);
       const notes = fields.notes.value.trim();
       const reference = generateReference();
+      const name = fields.name.value.trim();
+      const dateLabel = date ? formatLongDate(date) : '';
+      const timeValue = fields.time.value;
+      const timeLabel = selectedTime ? selectedTime.textContent : '';
+      const occasionLabel = OCCASION_LABELS[fields.occasion.value] || 'Ninguna';
 
       const rows = [
-        ['Nombre', fields.name.value.trim()],
+        ['Nombre', name],
         ['Correo', fields.email.value.trim()],
         ['Teléfono / WhatsApp', fields.phone.value.trim()],
-        ['Fecha', date ? formatLongDate(date) : ''],
-        ['Hora', selectedTime ? selectedTime.textContent : ''],
+        ['Fecha', dateLabel],
+        ['Hora', timeLabel],
         ['Personas', `${people} ${people === 1 ? 'persona' : 'personas'}`],
-        ['Ocasión', OCCASION_LABELS[fields.occasion.value] || 'Ninguna']
+        ['Ocasión', occasionLabel]
       ];
       if (notes) rows.push(['Notas', notes]);
 
@@ -1848,10 +2258,32 @@
       successList.replaceChildren(fragment);
       if (successCode) successCode.textContent = reference;
       lastSummary = buildSummaryText(reference, rows);
+      lastReservation = {
+        reference,
+        name,
+        date,
+        dateValue: fields.date.value,
+        dateLabel,
+        timeValue,
+        timeLabel,
+        people,
+        occasionLabel,
+        notes
+      };
 
       form.hidden = true;
       success.hidden = false;
-      success.focus();
+      success.focus({ preventScroll: true });
+
+      // Lleva la confirmación a la vista sin que la cabecera fija tape su inicio.
+      // Se suman 30 px: 16 de aire y ~14 del desplazamiento inicial de la animación.
+      const header = document.querySelector('.site-header');
+      const headerOffset = (header ? header.getBoundingClientRect().height : 72) + 30;
+      const targetTop = success.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
+      });
     };
 
     /* --- Eventos --- */
@@ -1918,6 +2350,17 @@
       copyWithToast(lastSummary, 'Resumen de la reserva copiado al portapapeles.');
     });
 
+    if (icsButton) {
+      icsButton.addEventListener('click', downloadReservationIcs);
+    }
+
+    if (whatsappButton) {
+      whatsappButton.addEventListener('click', () => {
+        if (!lastReservation) return;
+        openWhatsAppPopover(buildWhatsAppConfirmText(lastReservation), whatsappButton);
+      });
+    }
+
     const copyAddressButton = document.getElementById('copy-address');
     if (copyAddressButton) {
       copyAddressButton.addEventListener('click', () => {
@@ -1925,10 +2368,16 @@
       });
     }
 
+    const directionsLink = document.getElementById('directions-link');
+    if (directionsLink) {
+      directionsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(RESTAURANT_ADDRESS)}`;
+    }
+
     againButton.addEventListener('click', () => {
       form.reset();
       lastDateValue = '';
       lastSummary = '';
+      lastReservation = null;
 
       FIELD_ORDER.forEach((key) => setFieldError(key, ''));
       updateNotesCounter();
@@ -1951,7 +2400,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     WhatsApp simulado: botón flotante y panel con vista previa del mensaje
+     WhatsApp: botón flotante y panel con vista previa del mensaje
      ------------------------------------------------------------------------ */
   const initWhatsApp = () => {
     const widget = document.getElementById('whatsapp-widget');
@@ -1962,24 +2411,34 @@
     const messageEl = document.getElementById('whatsapp-message');
 
     if (!widget || !popover || !closeButton || !copyButton || !dismissButton) return;
-
-    const triggers = Array.from(document.querySelectorAll('[data-open-whatsapp]'));
-    if (!triggers.length) return;
+    if (!document.querySelector('[data-open-whatsapp]')) return;
 
     const fallbackMessage =
       '¡Hola, Bruma Cocina! Quisiera hacer una consulta sobre una reserva. ¿Me ayudan, por favor?';
-    const message =
+    const defaultMessage =
       messageEl && messageEl.textContent.trim() ? messageEl.textContent.trim() : fallbackMessage;
-    if (messageEl) messageEl.textContent = message;
+    let currentMessage = defaultMessage;
+    if (messageEl) messageEl.textContent = defaultMessage;
 
     let isOpen = false;
     let lastTrigger = null;
     let openFrame = null;
 
     const setExpanded = (expanded) => {
-      triggers.forEach((trigger) => {
-        trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      });
+      document
+        .querySelectorAll('[data-open-whatsapp], [data-open-whatsapp-custom]')
+        .forEach((trigger) => {
+          trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        });
+    };
+
+    const applyMessage = (customMessage) => {
+      const next =
+        typeof customMessage === 'string' && customMessage.trim() ? customMessage.trim() : defaultMessage;
+      currentMessage = next;
+      if (messageEl && messageEl.textContent !== next) {
+        messageEl.textContent = next;
+      }
     };
 
     const getFocusable = () =>
@@ -1987,10 +2446,18 @@
         popover.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
       ).filter((element) => element.getClientRects().length > 0);
 
-    const openPopover = (trigger) => {
-      if (isOpen) return;
+    const openPopover = (trigger, customMessage) => {
+      applyMessage(customMessage);
+      const source = trigger || document.getElementById('whatsapp-fab');
+
+      if (isOpen) {
+        // Ya estaba abierto (p. ej. desde el botón flotante): solo se actualiza el mensaje.
+        if (source) lastTrigger = source;
+        return;
+      }
+
       isOpen = true;
-      lastTrigger = trigger || triggers[0];
+      lastTrigger = source;
 
       popover.removeAttribute('inert');
       popover.setAttribute('aria-hidden', 'false');
@@ -2014,34 +2481,48 @@
       popover.setAttribute('inert', '');
       document.body.classList.remove('whatsapp-open');
       setExpanded(false);
+      applyMessage(defaultMessage);
 
-      const target = lastTrigger && lastTrigger.isConnected ? lastTrigger : triggers[0];
+      const target = lastTrigger && lastTrigger.isConnected ? lastTrigger : document.getElementById('whatsapp-fab');
       if (returnFocus && target) {
         target.focus({ preventScroll: true });
       }
       lastTrigger = null;
     };
 
-    // Los modales, el visor y el menú móvil cierran el panel sin devolver el foco.
+    // Los modales, el visor, el menú móvil y el pedido cierran el panel sin devolver el foco.
     dismissWhatsApp = () => closePopover({ returnFocus: false });
 
-    triggers.forEach((trigger) => {
-      trigger.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (isOpen) {
-          closePopover({ returnFocus: false });
-          trigger.focus({ preventScroll: true });
-        } else {
-          openPopover(trigger);
-        }
-      });
+    // API interna: abre el panel con un mensaje propio (confirmación de reserva).
+    openWhatsAppPopover = (message, trigger) => {
+      const source = trigger || document.getElementById('whatsapp-fab');
+      if (isOpen && source && lastTrigger === source) {
+        closePopover();
+        return;
+      }
+      openPopover(source, message);
+    };
+
+    // Delegación: funciona con cualquier botón [data-open-whatsapp] presente o futuro.
+    document.addEventListener('click', (event) => {
+      const trigger =
+        event.target instanceof Element ? event.target.closest('[data-open-whatsapp]') : null;
+      if (!trigger) return;
+
+      event.preventDefault();
+      if (isOpen && trigger === lastTrigger) {
+        closePopover({ returnFocus: false });
+        trigger.focus({ preventScroll: true });
+      } else {
+        openPopover(trigger);
+      }
     });
 
     closeButton.addEventListener('click', () => closePopover());
     dismissButton.addEventListener('click', () => closePopover());
 
     copyButton.addEventListener('click', () => {
-      copyWithToast(message, 'Mensaje de WhatsApp copiado al portapapeles.');
+      copyWithToast(currentMessage, 'Mensaje de WhatsApp copiado al portapapeles.');
     });
 
     // Clic fuera del widget: cierra sin robar el foco al elemento pulsado.
@@ -2052,7 +2533,8 @@
         if (
           !isOpen ||
           widget.contains(target) ||
-          (target instanceof Element && target.closest('[data-open-whatsapp]'))
+          (target instanceof Element &&
+            target.closest('[data-open-whatsapp], [data-open-whatsapp-custom]'))
         ) {
           return;
         }
@@ -2095,6 +2577,804 @@
     });
   };
 
+  /* ------------------------------------------------------------------------
+     Pedido directo: barra flotante, panel con modalidades, cantidades y
+     vista previa del mensaje para WhatsApp
+     ------------------------------------------------------------------------ */
+  const initOrder = () => {
+    const bar = document.getElementById('order-bar');
+    const barOpen = document.getElementById('order-bar-open');
+    const barBadge = document.getElementById('order-bar-badge');
+    const barCount = document.getElementById('order-bar-count');
+    const barTotal = document.getElementById('order-bar-total');
+
+    const drawer = document.getElementById('order-drawer');
+    const closeButton = document.getElementById('order-close');
+    const backdrop = drawer ? drawer.querySelector('[data-order-close]') : null;
+    const scrollBox = drawer ? drawer.querySelector('.order-drawer__scroll') : null;
+    const modeInputs = drawer ? Array.from(drawer.querySelectorAll('input[name="order-mode"]')) : [];
+    const modeNote = document.getElementById('order-mode-note');
+
+    const stepItems = document.getElementById('order-step-items');
+    const quick = document.getElementById('order-quick');
+    const quickLabel = document.getElementById('order-quick-label');
+    const quickInput = document.getElementById('order-quick-input');
+    const upsell = document.getElementById('order-upsell');
+    const emptyState = document.getElementById('order-empty');
+    const browseButton = document.getElementById('order-browse');
+    const list = document.getElementById('order-list');
+    const totals = document.getElementById('order-totals');
+    const totalEl = document.getElementById('order-total');
+
+    const foot = document.getElementById('order-foot');
+    const sendButton = document.getElementById('order-send');
+
+    const preview = document.getElementById('order-preview');
+    const previewBack = document.getElementById('order-preview-back');
+    const previewMessage = document.getElementById('order-preview-message');
+    const copyButton = document.getElementById('order-copy');
+    const waLink = document.getElementById('order-wa-link');
+
+    if (!bar || !barOpen || !drawer || !closeButton || !stepItems || !list || !sendButton) return;
+
+    // Número de demostración para el enlace wa.me del pedido (sin + ni espacios).
+    const WHATSAPP_DEMO_NUMBER = '573000000000';
+
+    const MODE_INFO = {
+      domicilio: {
+        label: 'Domicilio',
+        note: 'Coordinamos la entrega por WhatsApp según tu zona.',
+        quickLabel: 'Dirección y barrio',
+        quickPlaceholder: 'Ej.: Cra. 12 #85-30, barrio Chapinero'
+      },
+      recoger: {
+        label: 'Recoger en local',
+        note: 'Te avisamos cuando tu pedido esté listo para recoger en Calle del Mirador #45-18.',
+        quickLabel: 'Hora aproximada de recogida',
+        quickPlaceholder: 'Ej.: hoy a las 7:30 p. m.'
+      },
+      mesa: {
+        label: 'Pre-ordenar para mi mesa',
+        note: 'Indícanos a qué hora llegarás al confirmar y tendremos tu pedido listo en la mesa.',
+        quickLabel: 'Hora de llegada o nombre de la reserva',
+        quickPlaceholder: 'Ej.: 8:00 p. m. a nombre de Camila'
+      }
+    };
+
+    const STORAGE_KEY = 'bruma-cocina-order-v1';
+    const QUICK_MAX_LENGTH = 140;
+    const UPSELL_CATEGORIES = {
+      bebidas: 'Bebida sugerida',
+      postres: 'Postre sugerido'
+    };
+
+    const order = new Map(); // id del plato -> cantidad
+    let mode = 'domicilio';
+    const quickDetails = { domicilio: '', recoger: '', mesa: '' };
+    let isOpen = false;
+    let isPreview = false;
+    let lastFocused = null;
+    let openFrame = null;
+    let pulseTimer = null;
+    let upsellDishId = null;
+
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    // Texto del dato rápido en una sola línea y con longitud acotada.
+    const cleanQuickText = (value) =>
+      typeof value === 'string'
+        ? value.replace(/\s+/g, ' ').trim().slice(0, QUICK_MAX_LENGTH)
+        : '';
+
+    // Persistencia del pedido (cantidades, modalidad y datos rápidos) en el navegador.
+    const persistState = () => {
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            order: Array.from(order.entries()),
+            mode,
+            quickDetails
+          })
+        );
+      } catch (error) {
+        // Sin almacenamiento disponible (modo privado, cuota): el pedido sigue en memoria.
+      }
+    };
+
+    const restoreState = () => {
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return;
+      }
+      if (!raw) return;
+
+      let data = null;
+      try {
+        data = JSON.parse(raw);
+      } catch (error) {
+        return;
+      }
+      if (!data || typeof data !== 'object') return;
+
+      if (Array.isArray(data.order)) {
+        data.order.forEach((entry) => {
+          if (!Array.isArray(entry) || entry.length < 2) return;
+          const [dishId, qty] = entry;
+          if (typeof dishId !== 'string') return;
+          if (!MENU_DISHES.some((dish) => dish.id === dishId)) return;
+          const amount = Number(qty);
+          if (!Number.isFinite(amount) || amount < 1) return;
+          order.set(dishId, Math.min(Math.floor(amount), 999));
+        });
+      }
+
+      if (
+        typeof data.mode === 'string' &&
+        Object.prototype.hasOwnProperty.call(MODE_INFO, data.mode)
+      ) {
+        mode = data.mode;
+      }
+
+      if (data.quickDetails && typeof data.quickDetails === 'object') {
+        Object.keys(quickDetails).forEach((key) => {
+          const value = data.quickDetails[key];
+          if (typeof value === 'string') quickDetails[key] = value.slice(0, QUICK_MAX_LENGTH);
+        });
+      }
+    };
+
+    const getEntries = () => {
+      const entries = [];
+      order.forEach((qty, dishId) => {
+        const dish = MENU_DISHES.find((item) => item.id === dishId);
+        if (dish && qty > 0) entries.push({ dish, qty });
+      });
+      return entries;
+    };
+
+    const getTotals = () => {
+      const entries = getEntries();
+      return {
+        entries,
+        count: entries.reduce((sum, entry) => sum + entry.qty, 0),
+        subtotal: entries.reduce((sum, entry) => sum + entry.qty * entry.dish.price, 0)
+      };
+    };
+
+    const buildOrderMessage = () => {
+      const { entries, subtotal } = getTotals();
+      const info = MODE_INFO[mode] || MODE_INFO.domicilio;
+      const quickText = cleanQuickText(quickDetails[mode]);
+      const lines = ['¡Hola, Bruma Cocina! Quisiera hacer este pedido:', ''];
+      entries.forEach(({ dish, qty }) => {
+        lines.push(`• ${qty} × ${dish.name} — ${formatPrice(dish.price * qty)}`);
+      });
+      lines.push('', `Modalidad: ${info.label}`);
+      if (quickText) lines.push(`${info.quickLabel}: ${quickText}`);
+      lines.push(`Total estimado: ${formatPrice(subtotal)}`, '', 'Gracias.');
+      return lines.join('\n');
+    };
+
+    // Refresca el contador del botón «Agregar al pedido» dentro del modal de plato.
+    const refreshModalAddButton = () => {
+      const modalAdd = document.querySelector('#dish-modal-body .dish-modal__add');
+      if (!modalAdd) return;
+      const dish = MENU_DISHES.find((item) => item.id === modalAdd.dataset.addDish);
+      if (!dish) return;
+
+      const qty = order.get(dish.id) || 0;
+      const badge = modalAdd.querySelector('.dish-modal__add-count');
+      if (badge) {
+        badge.hidden = qty === 0;
+        badge.textContent = qty ? `${qty} en el pedido` : '';
+      }
+      modalAdd.setAttribute(
+        'aria-label',
+        qty
+          ? `Agregar otra unidad de ${dish.name} al pedido (${qty} en el pedido)`
+          : `Agregar ${dish.name} al pedido`
+      );
+    };
+    syncModalAddButton = refreshModalAddButton;
+
+    // Refresca los botones «Agregar» de las tarjetas visibles con la cantidad en el pedido.
+    const refreshCardAddButtons = () => {
+      document.querySelectorAll('#menu-grid [data-add-dish]').forEach((button) => {
+        const dish = MENU_DISHES.find((item) => item.id === button.dataset.addDish);
+        if (!dish) return;
+
+        const qty = order.get(dish.id) || 0;
+        const count = button.querySelector('.dish-add__count');
+        if (count) {
+          count.hidden = qty === 0;
+          count.textContent = qty ? `(${qty})` : '';
+        }
+        button.setAttribute(
+          'aria-label',
+          qty
+            ? `Agregar otra unidad de ${dish.name} al pedido (${qty} en el pedido)`
+            : `Agregar ${dish.name} al pedido`
+        );
+      });
+    };
+    syncMenuAddButtons = refreshCardAddButtons;
+
+    const createOrderItem = ({ dish, qty }) => {
+      const item = document.createElement('li');
+      item.className = 'order-item';
+
+      const name = document.createElement('p');
+      name.className = 'order-item__name';
+      name.textContent = dish.name;
+
+      const unit = document.createElement('p');
+      unit.className = 'order-item__unit';
+      unit.textContent = `${formatPrice(dish.price)} c/u`;
+
+      const controls = document.createElement('div');
+      controls.className = 'order-item__controls';
+
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.className = 'order-qty';
+      decrease.dataset.orderAction = 'decrease';
+      decrease.dataset.dishId = dish.id;
+      decrease.setAttribute('aria-label', `Quitar una unidad de ${dish.name}`);
+      decrease.appendChild(createMinusIcon());
+
+      const value = document.createElement('span');
+      value.className = 'order-item__qty';
+      value.setAttribute('aria-hidden', 'true');
+      value.textContent = String(qty);
+
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.className = 'order-qty';
+      increase.dataset.orderAction = 'increase';
+      increase.dataset.dishId = dish.id;
+      increase.setAttribute('aria-label', `Agregar una unidad más de ${dish.name}`);
+      increase.appendChild(createPlusIcon());
+
+      const qtyLabel = document.createElement('span');
+      qtyLabel.className = 'u-visually-hidden';
+      qtyLabel.textContent = `Cantidad: ${qty}`;
+
+      controls.append(decrease, value, increase, qtyLabel);
+
+      const lineTotal = document.createElement('p');
+      lineTotal.className = 'order-item__total';
+      lineTotal.textContent = formatPrice(dish.price * qty);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'order-item__remove';
+      remove.dataset.orderAction = 'remove';
+      remove.dataset.dishId = dish.id;
+      remove.setAttribute('aria-label', `Eliminar ${dish.name} del pedido`);
+      remove.textContent = 'Eliminar';
+
+      item.append(name, unit, controls, lineTotal, remove);
+      return item;
+    };
+
+    // Si ya hay entradas o fuertes, sugiere la primera categoría que falte
+    // (bebida o postre), prefiriendo un plato que aún no esté en el pedido.
+    const getUpsellSuggestion = (entries) => {
+      const categories = new Set(entries.map(({ dish }) => dish.category));
+      if (!categories.has('entradas') && !categories.has('fuertes')) return null;
+
+      const category = ['bebidas', 'postres'].find((key) => !categories.has(key));
+      if (!category) return null;
+
+      const candidates = MENU_DISHES.filter((dish) => dish.category === category);
+      if (!candidates.length) return null;
+
+      return {
+        category,
+        dish: candidates.find((dish) => !order.has(dish.id)) || candidates[0]
+      };
+    };
+
+    const renderUpsell = (entries) => {
+      if (!upsell) return;
+      const suggestion = getUpsellSuggestion(entries);
+
+      if (!suggestion) {
+        upsell.hidden = true;
+        return;
+      }
+
+      // Solo se reconstruye cuando cambia el plato sugerido (evita recargar la foto).
+      if (suggestion.dish.id !== upsellDishId) {
+        const { category, dish } = suggestion;
+        upsellDishId = dish.id;
+
+        const kicker = document.createElement('p');
+        kicker.className = 'order-upsell__kicker';
+        kicker.textContent = UPSELL_CATEGORIES[category];
+
+        const title = document.createElement('h3');
+        title.className = 'order-upsell__title';
+        title.id = 'order-upsell-title';
+        title.textContent = '¿Lo acompañas con algo más?';
+
+        const body = document.createElement('div');
+        body.className = 'order-upsell__dish';
+
+        const media = document.createElement('div');
+        media.className = 'order-upsell__media';
+
+        const img = document.createElement('img');
+        img.className = 'order-upsell__img';
+        img.src = dishImageUrl(dish, 180, 70);
+        img.alt = '';
+        img.width = 72;
+        img.height = 72;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener(
+          'error',
+          () => {
+            media.replaceChildren(createImageFallback({ title: dish.name }));
+          },
+          { once: true }
+        );
+        media.appendChild(img);
+
+        const info = document.createElement('div');
+        info.className = 'order-upsell__info';
+
+        const name = document.createElement('p');
+        name.className = 'order-upsell__name';
+        name.textContent = dish.name;
+
+        const meta = document.createElement('div');
+        meta.className = 'order-upsell__meta';
+
+        const price = document.createElement('p');
+        price.className = 'order-upsell__price';
+        price.textContent = formatPrice(dish.price);
+
+        const addButton = document.createElement('button');
+        addButton.type = 'button';
+        addButton.className = 'dish-add order-upsell__add';
+        addButton.id = 'order-upsell-add';
+        addButton.dataset.addDish = dish.id;
+        addButton.setAttribute('aria-label', `Agregar ${dish.name} al pedido`);
+        addButton.append(createPlusIcon(), document.createTextNode('Agregar'));
+
+        meta.append(price, addButton);
+        info.append(name, meta);
+        body.append(media, info);
+        upsell.replaceChildren(kicker, title, body);
+      }
+
+      upsell.hidden = false;
+    };
+
+    const renderOrder = () => {
+      const { entries, count, subtotal } = getTotals();
+      const itemLabel = count === 1 ? 'ítem' : 'ítems';
+
+      // Barra flotante con cantidad y subtotal en COP.
+      document.body.classList.toggle('has-order', count > 0);
+      if (count > 0) {
+        bar.hidden = false;
+        if (barBadge) barBadge.textContent = String(count);
+        if (barCount) barCount.textContent = `${count} ${itemLabel}`;
+        if (barTotal) barTotal.textContent = formatPrice(subtotal);
+        barOpen.setAttribute(
+          'aria-label',
+          `Abrir tu pedido: ${count} ${itemLabel}, subtotal ${formatPrice(subtotal)}`
+        );
+      } else {
+        bar.hidden = true;
+      }
+
+      // Lista de platos del panel.
+      const fragment = document.createDocumentFragment();
+      entries.forEach((entry) => fragment.appendChild(createOrderItem(entry)));
+      list.replaceChildren(fragment);
+
+      if (emptyState) emptyState.hidden = count > 0;
+      list.hidden = count === 0;
+      if (totals) totals.hidden = count === 0;
+      if (totalEl) totalEl.textContent = formatPrice(subtotal);
+      if (quick) quick.hidden = count === 0;
+      renderUpsell(entries);
+
+      if (foot) foot.hidden = !(count > 0 && !isPreview);
+      stepItems.hidden = isPreview;
+      if (preview) preview.hidden = !isPreview;
+
+      refreshModalAddButton();
+      refreshCardAddButtons();
+    };
+
+    const syncModeUI = () => {
+      const info = MODE_INFO[mode] || MODE_INFO.domicilio;
+      if (modeNote) modeNote.textContent = info.note;
+      modeInputs.forEach((input) => {
+        input.checked = input.value === mode;
+      });
+      if (quickLabel) quickLabel.textContent = info.quickLabel;
+      if (quickInput) {
+        quickInput.placeholder = info.quickPlaceholder;
+        quickInput.value = quickDetails[mode] || '';
+      }
+    };
+
+    const addDish = (dishId) => {
+      const dish = MENU_DISHES.find((item) => item.id === dishId);
+      if (!dish) return null;
+
+      order.set(dishId, (order.get(dishId) || 0) + 1);
+      persistState();
+      renderOrder();
+
+      if (!bar.hidden && !reducedMotionQuery.matches) {
+        bar.classList.remove('is-bumped');
+        void bar.offsetWidth; // reinicia la animación de la barra
+        bar.classList.add('is-bumped');
+        window.clearTimeout(pulseTimer);
+        pulseTimer = window.setTimeout(() => bar.classList.remove('is-bumped'), 420);
+      }
+      return dish;
+    };
+
+    // Cualquier botón [data-add-dish] (tarjetas, modal y sugerencia) agrega al pedido.
+    document.addEventListener('click', (event) => {
+      const button =
+        event.target instanceof Element ? event.target.closest('[data-add-dish]') : null;
+      if (!button) return;
+
+      const dish = addDish(button.dataset.addDish);
+      if (!dish) return;
+
+      // Dentro del modal la confirmación es el propio contador del botón;
+      // fuera de él se anuncia con el aviso flotante.
+      if (!button.closest('#dish-modal')) {
+        showToast(`${dish.name} se agregó a tu pedido.`);
+      }
+
+      // Desde la sugerencia el botón se reconstruye: el foco pasa a la nueva
+      // sugerencia o, si ya no hace falta, al ajuste del plato recién agregado.
+      if (button.closest('#order-upsell')) {
+        const nextUpsellButton = document.getElementById('order-upsell-add');
+        if (upsell && !upsell.hidden && nextUpsellButton) {
+          nextUpsellButton.focus({ preventScroll: true });
+        } else {
+          const control = list.querySelector(
+            `[data-order-action="increase"][data-dish-id="${dish.id}"]`
+          );
+          (control || sendButton).focus();
+        }
+      }
+    });
+
+    // Ajustar cantidades o eliminar platos desde la lista del panel.
+    list.addEventListener('click', (event) => {
+      const button =
+        event.target instanceof Element ? event.target.closest('[data-order-action]') : null;
+      if (!button) return;
+
+      const { dishId, orderAction } = button.dataset;
+      if (!dishId || !order.has(dishId)) return;
+
+      const current = order.get(dishId);
+      const next =
+        orderAction === 'increase' ? current + 1 : orderAction === 'decrease' ? current - 1 : 0;
+
+      if (next <= 0) order.delete(dishId);
+      else order.set(dishId, next);
+
+      persistState();
+      renderOrder();
+
+      // La lista se vuelve a pintar: se devuelve el foco a un control equivalente.
+      const focusInList = (selector) => {
+        const target = list.querySelector(selector);
+        if (target) target.focus({ preventScroll: true });
+        return Boolean(target);
+      };
+
+      let focused = false;
+      if (next > 0) {
+        focused = focusInList(`[data-order-action="${orderAction}"][data-dish-id="${dishId}"]`);
+      } else if (orderAction === 'decrease') {
+        focused = focusInList(`[data-order-action="remove"][data-dish-id="${dishId}"]`);
+      }
+      if (!focused) focused = focusInList('[data-order-action]');
+      if (!focused) closeButton.focus({ preventScroll: true });
+    });
+
+    modeInputs.forEach((input) => {
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        mode = input.value;
+        syncModeUI();
+        persistState();
+      });
+    });
+
+    if (quickInput) {
+      quickInput.addEventListener('input', () => {
+        quickDetails[mode] = quickInput.value;
+        persistState();
+      });
+    }
+
+    const getFocusable = () =>
+      Array.from(drawer.querySelectorAll(focusableSelector)).filter(
+        (element) => element.getClientRects().length > 0
+      );
+
+    const openDrawer = (trigger) => {
+      if (isOpen) return;
+      dismissWhatsApp();
+      hideToast();
+      isOpen = true;
+      isPreview = false;
+      lastFocused = trigger || barOpen;
+
+      syncModeUI();
+      renderOrder();
+      drawer.removeAttribute('inert');
+      drawer.setAttribute('aria-hidden', 'false');
+      drawer.classList.add('is-open');
+      document.body.classList.add('order-open');
+      if (scrollBox) scrollBox.scrollTop = 0;
+
+      window.cancelAnimationFrame(openFrame);
+      openFrame = window.requestAnimationFrame(() => {
+        if (isOpen) closeButton.focus({ preventScroll: true });
+      });
+    };
+
+    const closeDrawer = ({ returnFocus = true } = {}) => {
+      if (!isOpen) return;
+      isOpen = false;
+      isPreview = false;
+
+      window.cancelAnimationFrame(openFrame);
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.setAttribute('inert', '');
+      document.body.classList.remove('order-open');
+
+      renderOrder(); // la próxima apertura empieza en la lista de platos
+
+      if (returnFocus) {
+        const visibleTarget =
+          lastFocused && lastFocused.isConnected && lastFocused.getClientRects().length > 0
+            ? lastFocused
+            : null;
+        if (visibleTarget) {
+          visibleTarget.focus({ preventScroll: true });
+        } else {
+          const fallback =
+            document.getElementById('menu-search') || document.querySelector('.dish-card__trigger');
+          if (fallback) fallback.focus({ preventScroll: true });
+        }
+      }
+      lastFocused = null;
+    };
+
+    const openPreview = () => {
+      if (getTotals().count === 0) return;
+
+      const message = buildOrderMessage();
+      isPreview = true;
+      if (previewMessage) previewMessage.textContent = message;
+      if (waLink) {
+        waLink.href = `https://wa.me/${WHATSAPP_DEMO_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      renderOrder();
+      if (scrollBox) scrollBox.scrollTop = 0;
+      window.requestAnimationFrame(() => {
+        if (isPreview && previewMessage) previewMessage.focus({ preventScroll: true });
+      });
+    };
+
+    const closePreview = () => {
+      if (!isPreview) return;
+      isPreview = false;
+      renderOrder();
+      sendButton.focus({ preventScroll: true });
+    };
+
+    barOpen.addEventListener('click', () => openDrawer(barOpen));
+    closeButton.addEventListener('click', () => closeDrawer());
+    if (backdrop) backdrop.addEventListener('click', () => closeDrawer());
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) closeDrawer();
+    });
+
+    sendButton.addEventListener('click', openPreview);
+    if (previewBack) previewBack.addEventListener('click', closePreview);
+
+    if (copyButton) {
+      copyButton.addEventListener('click', () => {
+        if (!previewMessage || !previewMessage.textContent) return;
+        copyWithToast(previewMessage.textContent, 'Mensaje del pedido copiado al portapapeles.');
+      });
+    }
+
+    if (browseButton) {
+      browseButton.addEventListener('click', () => {
+        closeDrawer({ returnFocus: false });
+        const search = document.getElementById('menu-search');
+        const menuSection = document.getElementById('menu');
+        if (search) search.focus({ preventScroll: true });
+        if (menuSection) {
+          menuSection.scrollIntoView({
+            behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDrawer();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        closeButton.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !focusable.includes(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !focusable.includes(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    restoreState();
+    syncModeUI();
+    renderOrder();
+  };
+
+  /* ------------------------------------------------------------------------
+     CTA del pie: «¿Quieres una web así para tu negocio?» y modal de contacto
+     ------------------------------------------------------------------------ */
+  const initSiteCta = () => {
+    const openButton = document.getElementById('open-site-cta');
+    const modal = document.getElementById('site-cta-modal');
+    if (!openButton || !modal) return;
+
+    const backdrop = modal.querySelector('[data-cta-close]');
+    const closeButton = document.getElementById('cta-modal-close');
+    const whatsappLink = document.getElementById('cta-whatsapp');
+    const emailLink = document.getElementById('cta-email');
+    const sellerLine = document.getElementById('cta-seller');
+    const desc = document.getElementById('cta-modal-desc');
+    if (!closeButton) return;
+
+    // Datos del vendedor (constantes SELLER_CONTACT) inyectados sin HTML.
+    if (desc) {
+      desc.textContent = `${SELLER_CONTACT.role} para negocios que quieren una presencia cuidada y lista para convertir visitas en clientes. Cuéntame qué necesitas y te preparo una propuesta sin compromiso.`;
+    }
+    if (whatsappLink) {
+      whatsappLink.href = `https://wa.me/${SELLER_CONTACT.whatsappNumber}?text=${encodeURIComponent(SELLER_CONTACT.message)}`;
+    }
+    if (emailLink) {
+      const subject = encodeURIComponent('Quiero una web como la de Bruma Cocina');
+      const body = encodeURIComponent(SELLER_CONTACT.message);
+      emailLink.href = `mailto:${SELLER_CONTACT.email}?subject=${subject}&body=${body}`;
+    }
+    if (sellerLine) {
+      sellerLine.textContent = `${SELLER_CONTACT.name} · ${SELLER_CONTACT.role} · ${SELLER_CONTACT.availability}`;
+    }
+
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let isOpen = false;
+    let lastFocused = null;
+    let openFrame = null;
+
+    const getFocusable = () =>
+      Array.from(modal.querySelectorAll(focusableSelector)).filter(
+        (element) => element.getClientRects().length > 0
+      );
+
+    const openModal = () => {
+      if (isOpen) return;
+      dismissWhatsApp();
+      hideToast();
+      isOpen = true;
+      lastFocused = openButton;
+
+      modal.removeAttribute('inert');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('is-open');
+      document.body.classList.add('cta-open');
+
+      window.cancelAnimationFrame(openFrame);
+      openFrame = window.requestAnimationFrame(() => {
+        if (isOpen) closeButton.focus({ preventScroll: true });
+      });
+    };
+
+    const closeModal = ({ returnFocus = true } = {}) => {
+      if (!isOpen) return;
+      isOpen = false;
+
+      window.cancelAnimationFrame(openFrame);
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
+      document.body.classList.remove('cta-open');
+
+      if (returnFocus && lastFocused && lastFocused.isConnected) {
+        lastFocused.focus({ preventScroll: true });
+      }
+      lastFocused = null;
+    };
+
+    openButton.addEventListener('click', openModal);
+    closeButton.addEventListener('click', () => closeModal());
+    if (backdrop) backdrop.addEventListener('click', () => closeModal());
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        closeButton.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !focusable.includes(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !focusable.includes(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  };
+
   initHeaderScroll();
   initMobileMenu();
   initSocialLinks();
@@ -2103,8 +3383,11 @@
   initScrollSpy();
   initScrollReveal();
   initMenu();
+  initShareMenu();
   initDishModal();
   initGallery();
   initReserve();
   initWhatsApp();
+  initOrder();
+  initSiteCta();
 })();
